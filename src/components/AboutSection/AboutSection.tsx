@@ -1,3 +1,5 @@
+"use client";
+
 import Image from "next/image";
 
 import { ScrollAnimationTrigger } from "@/components/ui/scroll-animation-trigger";
@@ -5,25 +7,25 @@ import StudioButton from "@/components/StudioButton/StudioButton";
 
 import styles from "./AboutSection.module.css";
 
+const principles = [
+  "Profundidad",
+  "Precisión",
+  "Luz",
+];
+
 export default function AboutSection() {
   return (
-    <section
-      id="estudio"
-      className={styles.section}
-    >
+    <section id="estudio" className={styles.section}>
       <div className={styles.wrapper}>
-
-        {/* =========================================
-            IMAGEN
-        ========================================== */}
+        {/* IMAGEN */}
 
         <div className={styles.imageColumn}>
           <ScrollAnimationTrigger
             effect="scale"
-            threshold={0.2}
+            threshold={0.15}
             once
             duration={1}
-            fromScale={0.92}
+            fromScale={0.94}
             toScale={1}
             className={styles.animationFull}
           >
@@ -32,12 +34,8 @@ export default function AboutSection() {
                 src="/media/about.jpeg"
                 alt="Arquitectura Darkham"
                 fill
-                sizes="
-                  (max-width: 768px) 100vw,
-                  42vw
-                "
+                sizes="(max-width: 768px) 100vw, 48vw"
                 className={styles.image}
-                priority={false}
               />
 
               <div
@@ -45,35 +43,23 @@ export default function AboutSection() {
                 aria-hidden="true"
               />
 
-              <span className={styles.imageLabel}>
-                DARKHAM / 01
-              </span>
+              <div className={styles.imageCaption}>
+                <span className={styles.captionLine} />
+                <span>Arquitectura / Darkham</span>
+              </div>
             </div>
           </ScrollAnimationTrigger>
         </div>
 
-        {/* =========================================
-            CONTENIDO
-        ========================================== */}
+        {/* CONTENIDO */}
 
         <div className={styles.contentColumn}>
-
-          {/* EYEBROW */}
-
           <ScrollAnimationTrigger
-            effect="slide"
-            direction="up"
+            effect="fade"
             threshold={0.15}
             once
-            duration={0.8}
-            delay={0.05}
-          >
-            <div className={styles.eyebrow}>
-              QUIÉNES SOMOS
-            </div>
+            duration={0.8} children={undefined}          >
           </ScrollAnimationTrigger>
-
-          {/* TITULO */}
 
           <ScrollAnimationTrigger
             effect="slide"
@@ -81,39 +67,30 @@ export default function AboutSection() {
             threshold={0.15}
             once
             duration={0.9}
-            delay={0.12}
+            delay={0.08}
           >
             <h2 className={styles.title}>
               Arquitectura
               <br />
-              con
-              <span> propósito.</span>
+              con <span>propósito.</span>
             </h2>
           </ScrollAnimationTrigger>
-
-          {/* INTRO */}
 
           <ScrollAnimationTrigger
             effect="fade"
             threshold={0.15}
             once
             duration={0.9}
-            delay={0.2}
+            delay={0.16}
           >
-            <div className={styles.introduction}>
-              <p className={styles.lead}>
-                Somos un estudio de arquitectura
-                especializado en el desarrollo
-                inmobiliario y residencial,
-                enfocado en la creación de
-                viviendas y edificios con
-                identidad, precisión y una mirada
-                conceptual relevante.
-              </p>
-            </div>
+            <p className={styles.lead}>
+              Somos un estudio de arquitectura especializado
+              en el desarrollo inmobiliario y residencial,
+              enfocado en la creación de viviendas y edificios
+              con identidad, precisión y una mirada conceptual
+              relevante.
+            </p>
           </ScrollAnimationTrigger>
-
-          {/* TEXTO */}
 
           <ScrollAnimationTrigger
             effect="slide"
@@ -121,27 +98,22 @@ export default function AboutSection() {
             threshold={0.15}
             once
             duration={0.85}
-            delay={0.28}
+            delay={0.24}
           >
             <div className={styles.textBlock}>
               <p>
-                Nuestro trabajo parte de entender
-                el espacio, la luz, la proporción y
-                la materia como elementos
-                fundamentales del habitar.
+                Nuestro trabajo parte de entender el espacio,
+                la luz, la proporción y la materia como
+                elementos fundamentales del habitar.
               </p>
 
               <p>
-                Desarrollamos arquitectura que
-                busca expresar con claridad y
-                coherencia su propósito,
-                equilibrando técnica, emoción y
-                funcionalidad.
+                Desarrollamos arquitectura que busca expresar
+                con claridad y coherencia su propósito,
+                equilibrando técnica, emoción y funcionalidad.
               </p>
             </div>
           </ScrollAnimationTrigger>
-
-          {/* PRINCIPIOS */}
 
           <ScrollAnimationTrigger
             effect="slide"
@@ -149,68 +121,38 @@ export default function AboutSection() {
             threshold={0.12}
             once
             duration={0.8}
-            delay={0.36}
+            delay={0.32}
           >
             <div className={styles.principles}>
-
-              <div className={styles.principle}>
-                <span className={styles.principleNumber}>
-                  01
-                </span>
-
-                <span className={styles.principleText}>
-                  PROFUNDIDAD
-                </span>
-              </div>
-
-              <div className={styles.principle}>
-                <span className={styles.principleNumber}>
-                  02
-                </span>
-
-                <span className={styles.principleText}>
-                  PRECISIÓN
-                </span>
-              </div>
-
-              <div className={styles.principle}>
-                <span className={styles.principleNumber}>
-                  03
-                </span>
-
-                <span className={styles.principleText}>
-                  LUZ
-                </span>
-              </div>
-
+              {principles.map((principle) => (
+                <div
+                  key={principle}
+                  className={styles.principle}
+                >
+                  <span className={styles.principleDot} />
+                  <span>{principle}</span>
+                </div>
+              ))}
             </div>
           </ScrollAnimationTrigger>
-
-          {/* BOTÓN */}
 
           <ScrollAnimationTrigger
             effect="fade"
             threshold={0.1}
             once
             duration={0.8}
-            delay={0.45}
+            delay={0.4}
           >
             <StudioButton
               href="/estudio"
               iconPosition="right"
               className={styles.aboutButton}
             >
-              CONOCE EL ESTUDIO
+              Conoce el estudio
             </StudioButton>
           </ScrollAnimationTrigger>
-
         </div>
       </div>
-       
-
-      {/* =========================================
-          LINEA INFERIOR
-      ========================================== */}
 
       <div
         className={styles.bottomLine}

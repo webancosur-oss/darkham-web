@@ -1,23 +1,16 @@
-export default function EstudioPage() {
-  return (
-    <main>
-      <section className="section">
-        <div className="container">
-          <span className="eyebrow">
-            Darkham
-          </span>
+import StudioHero from "./components/StudioHero";
+import StudioAbout from "./components/StudioAbout";
+import StudioPeople from "./components/StudioPeople";
+import StudioApproach from "./components/StudioApproach";
+import styles from "./page.module.css";
 
-          <h1
-            style={{
-              marginTop: "24px",
-              fontSize: "clamp(3rem, 7vw, 6rem)",
-              lineHeight: 0.95,
-            }}
-          >
-            El estudio
-          </h1>
-        </div>
-      </section>
+export default function StudioPage() {
+  return (
+    <main className={styles.page}>
+      <StudioHero />
+      <StudioAbout />
+      <StudioPeople />
+      <StudioApproach />
     </main>
   );
 }

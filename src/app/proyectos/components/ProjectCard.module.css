@@ -1,0 +1,274 @@
+.card {
+  position: relative;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: hidden;
+
+  background: #151515;
+  color: inherit;
+  text-decoration: none;
+
+  box-sizing: border-box;
+}
+
+.imageWrapper {
+  position: relative;
+
+  width: 100%;
+  height: 580px;
+
+  overflow: hidden;
+
+  background: #dededb;
+
+  box-sizing: border-box;
+}
+
+.image {
+  position: absolute !important;
+
+  inset: 0;
+
+  width: 100% !important;
+  height: 100% !important;
+
+  max-width: none !important;
+
+  object-fit: cover;
+  object-position: center;
+
+  transform: scale(1);
+
+  transition:
+    transform 900ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 500ms ease;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.25) 0%,
+      rgba(0, 0, 0, 0) 40%,
+      rgba(0, 0, 0, 0.72) 100%
+    );
+
+  pointer-events: none;
+}
+
+.top {
+  position: absolute;
+
+  top: 22px;
+  left: 22px;
+  right: 22px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  color: #fff;
+
+  font-size: 9px;
+  font-weight: 500;
+  line-height: 1.2;
+
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+
+  z-index: 2;
+}
+
+.top span:last-child {
+  opacity: 0.75;
+}
+
+.bottom {
+  position: absolute;
+
+  left: 22px;
+  right: 22px;
+  bottom: 22px;
+
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+
+  color: #fff;
+
+  z-index: 2;
+}
+
+.info {
+  min-width: 0;
+}
+
+.bottom h3 {
+  margin: 0 0 7px;
+
+  font-size: clamp(24px, 2vw, 34px);
+  font-weight: 500;
+  line-height: 0.95;
+
+  letter-spacing: -0.045em;
+}
+
+.bottom p {
+  margin: 0;
+
+  font-size: 9px;
+  font-weight: 500;
+  line-height: 1.4;
+
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+
+  opacity: 0.75;
+}
+
+.arrow {
+  width: 42px;
+  height: 42px;
+
+  flex: 0 0 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+
+  box-sizing: border-box;
+
+  transition:
+    background 300ms ease,
+    color 300ms ease,
+    transform 400ms ease;
+}
+
+.arrow svg {
+  display: block;
+}
+
+.card:hover .image {
+  transform: scale(1.035);
+  filter: brightness(0.9);
+}
+
+.card:hover .arrow {
+  background: #fff;
+  color: #111;
+  transform: rotate(45deg);
+}
+
+@media (max-width: 1200px) {
+  .imageWrapper {
+    height: 520px;
+  }
+
+  .top {
+    top: 20px;
+    left: 20px;
+    right: 20px;
+  }
+
+  .bottom {
+    left: 20px;
+    right: 20px;
+    bottom: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .imageWrapper {
+    height: 520px;
+  }
+
+  .top {
+    top: 18px;
+    left: 18px;
+    right: 18px;
+  }
+
+  .bottom {
+    left: 18px;
+    right: 18px;
+    bottom: 18px;
+  }
+
+  .bottom h3 {
+    font-size: 29px;
+  }
+
+  .arrow {
+    width: 38px;
+    height: 38px;
+    flex-basis: 38px;
+  }
+}
+
+@media (max-width: 480px) {
+  .imageWrapper {
+    height: 440px;
+  }
+
+  .top {
+    top: 16px;
+    left: 16px;
+    right: 16px;
+
+    font-size: 8px;
+  }
+
+  .bottom {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+  }
+
+  .bottom h3 {
+    font-size: 27px;
+  }
+
+  .bottom p {
+    font-size: 8px;
+  }
+
+  .arrow {
+    width: 36px;
+    height: 36px;
+    flex-basis: 36px;
+  }
+}
+
+@media (max-width: 360px) {
+  .imageWrapper {
+    height: 400px;
+  }
+
+  .bottom h3 {
+    font-size: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .image {
+    transition: none;
+  }
+
+  .card:hover .image {
+    transform: none;
+  }
+
+  .card:hover .arrow {
+    transform: none;
+  }
+}

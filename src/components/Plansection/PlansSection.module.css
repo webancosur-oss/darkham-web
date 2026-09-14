@@ -1,532 +1,378 @@
 .section {
   position: relative;
 
-  width: calc(100vw - 74px);
-  min-height: 100svh;
-
-  margin-left: 74px;
+  width: 100%;
+  min-width: 0;
+  min-height: 720px;
 
   overflow: hidden;
 
-  background:
-    var(--color-background);
+  background: #111;
+  color: #fff;
 
-  color:
-    var(--color-dark);
+  box-sizing: border-box;
 }
 
-/* =========================================
+/* =========================================================
+   BACKGROUND
+========================================================= */
+
+.backgroundImage {
+  position: absolute;
+  inset: 0;
+
+  background-image: url("/portafolio/neo_eterna/vista2.png");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+
+  transform: scale(1.02);
+
+  transition:
+    transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.section:hover .backgroundImage {
+  transform: scale(1.045);
+}
+
+/* =========================================================
+   OVERLAY
+========================================================= */
+
+.overlay {
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(10, 10, 10, 0.92) 0%,
+      rgba(10, 10, 10, 0.72) 45%,
+      rgba(10, 10, 10, 0.42) 100%
+    ),
+    linear-gradient(
+      0deg,
+      rgba(10, 10, 10, 0.82) 0%,
+      rgba(10, 10, 10, 0.12) 70%
+    );
+}
+
+/* =========================================================
    WRAPPER
-========================================= */
+========================================================= */
 
 .wrapper {
   position: relative;
-  z-index: 3;
+  z-index: 2;
 
-  width: min(
-    calc(100% - 120px),
-    1380px
-  );
-
-  margin: 0 auto;
-
-  padding:
-    48px 0
-    70px;
-}
-
-/* =========================================
-   HEADER
-========================================= */
-
-.header {
   display: flex;
-
   align-items: center;
 
-  height: 32px;
+  width: 100%;
+  min-height: 720px;
 
-  border-bottom:
-    1px solid
-    var(--color-border);
+  padding:
+    clamp(80px, 10vw, 140px)
+    clamp(24px, 7vw, 120px);
+
+  box-sizing: border-box;
 }
 
-.sectionNumber {
-  color:
-    var(--color-accent);
+/* =========================================================
+   CONTENT
+========================================================= */
 
-  font-size: 8px;
-
-  font-weight: 700;
-
-  letter-spacing:
-    0.18em;
-}
-
-.headerLine {
-  width: 42px;
-  height: 1px;
-
-  margin-left: 17px;
-
-  background:
-    var(--color-accent);
-}
-
-.headerLabel {
-  margin-left: 13px;
-
-  color:
-    rgba(
-      22,
-      58,
-      59,
-      0.58
-    );
-
-  font-size: 8px;
-
-  font-weight: 700;
-
-  letter-spacing:
-    0.16em;
-
-  text-transform:
-    uppercase;
-}
-
-.headerRight {
-  margin-left: auto;
-
-  color:
-    rgba(
-      22,
-      58,
-      59,
-      0.35
-    );
-
-  font-size: 7px;
-
-  font-weight: 700;
-
-  letter-spacing:
-    0.15em;
-
-  text-transform:
-    uppercase;
-}
-
-/* =========================================
-   HEADING
-========================================= */
-
-.heading {
+.content {
   display: grid;
 
   grid-template-columns:
-    minmax(500px, 1fr)
-    minmax(230px, 300px);
+    minmax(0, 1fr)
+    minmax(260px, 34%);
 
   align-items: end;
 
-  gap: 90px;
+  gap: clamp(50px, 9vw, 150px);
 
-  padding:
-    95px
-    0
-    70px;
-}
-
-.eyebrow {
-  display: block;
-
-  margin-bottom: 18px;
-
-  color:
-    var(--color-accent);
-
-  font-size: 8px;
-
-  font-weight: 700;
-
-  letter-spacing:
-    0.18em;
-
-  text-transform:
-    uppercase;
-}
-
-.title {
-  margin: 0;
-
-  color:
-    var(--color-dark);
-
-  font-size:
-    clamp(
-      58px,
-      7.6vw,
-      118px
-    );
-
-  font-weight: 500;
-
-  letter-spacing:
-    -0.08em;
-
-  line-height:
-    0.82;
-}
-
-.title span {
-  color:
-    var(--color-primary);
-}
-
-.headingText {
-  max-width: 280px;
-
-  margin: 0;
-
-  color:
-    var(--color-text-muted);
-
-  font-size: 12px;
-
-  line-height:
-    1.85;
-}
-
-/* =========================================
-   CARDS
-========================================= */
-
-.cards {
-  display: grid;
-
-  grid-template-columns:
-    repeat(3, minmax(0, 1fr));
-
-  gap: 18px;
-
-  align-items: stretch;
-}
-
-.cardAnimation {
-  display: flex;
-
-  min-width: 0;
-}
-
-.cardAnimation > * {
   width: 100%;
+  max-width: 1450px;
+
+  margin: 0 auto;
 }
 
-/* =========================================
-   FOOTER
-========================================= */
+.main {
+  max-width: 950px;
+}
 
-.footer {
-  display: flex;
+.main h2 {
+  margin: 0;
 
+  color: #fff;
+
+  font-size: clamp(62px, 8vw, 130px);
+  font-weight: 500;
+  line-height: 0.86;
+  letter-spacing: -0.075em;
+}
+
+.main h2 span {
+  color: rgba(255, 255, 255, 0.48);
+}
+
+/* =========================================================
+   DESCRIPTION
+========================================================= */
+
+.description {
+  max-width: 390px;
+
+  padding-bottom: 5px;
+}
+
+.description p {
+  margin: 0;
+
+  color: rgba(255, 255, 255, 0.66);
+
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+/* =========================================================
+   BUTTON
+========================================================= */
+
+.button {
+  display: inline-flex;
   align-items: center;
+  justify-content: space-between;
 
-  gap: 18px;
+  gap: 30px;
 
-  margin-top: 42px;
+  width: fit-content;
 
-  padding-top: 18px;
+  margin-top: 35px;
+  padding: 15px 18px;
 
-  border-top:
-    1px solid
-    var(--color-border);
+  background: #788c73;
+  color: #fff;
+
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.02em;
+
+  text-decoration: none;
+
+  box-sizing: border-box;
+
+  transition:
+    background 250ms ease,
+    color 250ms ease,
+    transform 250ms ease;
 }
 
-.footerNumber {
-  color:
-    rgba(
-      22,
-      58,
-      59,
-      0.38
-    );
+.button:hover {
+  background: #fff;
+  color: #111;
 
-  font-size: 7px;
-
-  font-weight: 700;
-
-  letter-spacing:
-    0.16em;
+  transform: translateY(-2px);
 }
 
-.footerLine {
-  width: 55px;
-  height: 1px;
-
-  background:
-    var(--color-accent);
+.button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
 }
 
-.footerText {
-  color:
-    rgba(
-      22,
-      58,
-      59,
-      0.42
-    );
+.button svg {
+  flex: 0 0 auto;
 
-  font-size: 7px;
-
-  letter-spacing:
-    0.18em;
+  transition:
+    transform 250ms ease;
 }
 
-/* =========================================
-   BACKGROUND NUMBER
-========================================= */
-
-.backgroundNumber {
-  position: absolute;
-
-  right: -55px;
-  bottom: -80px;
-
-  z-index: 1;
-
-  color:
-    rgba(
-      33,
-      94,
-      97,
-      0.035
-    );
-
-  font-size:
-    clamp(
-      300px,
-      40vw,
-      650px
-    );
-
-  font-weight: 600;
-
-  letter-spacing:
-    -0.1em;
-
-  line-height:
-    0.75;
-
-  pointer-events: none;
-
-  user-select: none;
+.button:hover svg {
+  transform: translate(2px, -2px);
 }
 
-/* =========================================
+/* =========================================================
+   LARGE DESKTOP
+========================================================= */
+
+@media (min-width: 1600px) {
+  .wrapper {
+    padding-left: 92px;
+    padding-right: 120px;
+  }
+
+  .content {
+    max-width: 1500px;
+  }
+}
+
+/* =========================================================
+   LAPTOP
+========================================================= */
+
+@media (max-width: 1200px) {
+  .wrapper {
+    padding-left: 58px;
+    padding-right: 78px;
+  }
+
+  .content {
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(240px, 36%);
+
+    gap: 55px;
+  }
+
+  .main h2 {
+    font-size: clamp(58px, 8vw, 100px);
+  }
+}
+
+/* =========================================================
    TABLET
-========================================= */
+========================================================= */
 
-@media (max-width: 1024px) {
-  .section {
-    width:
-      calc(100vw - 64px);
-
-    margin-left: 64px;
+@media (max-width: 900px) {
+  .section,
+  .wrapper {
+    min-height: 680px;
   }
 
   .wrapper {
-    width:
-      min(
-        calc(100% - 84px),
-        1150px
-      );
-
-    padding:
-      40px
-      0
-      60px;
+    padding-left: 38px;
+    padding-right: 58px;
   }
 
-  .heading {
-    grid-template-columns:
-      1fr
-      260px;
+  .content {
+    grid-template-columns: 1fr;
 
-    gap: 45px;
+    align-items: start;
 
+    gap: 55px;
+  }
+
+  .main {
+    max-width: 750px;
+  }
+
+  .main h2 {
+    font-size: clamp(58px, 10vw, 88px);
+  }
+
+  .description {
+    max-width: 470px;
+  }
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+  .section,
+  .wrapper {
+    min-height: 650px;
+  }
+
+  .wrapper {
     padding:
       80px
-      0
-      60px;
+      20px;
   }
 
-  .title {
-    font-size:
-      clamp(
-        50px,
-        8vw,
-        88px
-      );
+  .content {
+    gap: 45px;
   }
 
-  .cards {
-    gap: 12px;
-  }
-}
-
-/* =========================================
-   TABLET PEQUEÑA
-========================================= */
-
-@media (max-width: 850px) {
-  .heading {
-    grid-template-columns:
-      1fr;
-
-    gap: 28px;
+  .main h2 {
+    font-size: clamp(52px, 14vw, 76px);
+    line-height: 0.88;
   }
 
-  .headingText {
-    max-width: 440px;
+  .description {
+    max-width: 350px;
   }
 
-  .cards {
-    grid-template-columns:
-      1fr;
+  .description p {
+    font-size: 12px;
+    line-height: 1.6;
   }
 
-  .cardAnimation {
+  .button {
     width: 100%;
+    max-width: 350px;
+
+    margin-top: 28px;
   }
 }
 
-/* =========================================
-   MOBILE
-========================================= */
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
 
-@media (max-width: 768px) {
-  .section {
-    width: 100vw;
-
-    margin-left: 0;
-
-    min-height:
-      auto;
-  }
-
+@media (max-width: 480px) {
   .wrapper {
-    width: 100%;
-
     padding:
-      28px
-      22px
-      55px;
+      70px
+      16px;
   }
 
-  .headerRight {
-    display: none;
+  .backgroundImage {
+    background-position: 60% center;
   }
 
-  .headerLabel {
-    font-size: 7px;
-  }
-
-  .heading {
-    padding:
-      72px
-      0
-      50px;
-  }
-
-  .title {
-    font-size:
-      clamp(
-        47px,
-        14vw,
-        72px
+  .overlay {
+    background:
+      linear-gradient(
+        90deg,
+        rgba(10, 10, 10, 0.94) 0%,
+        rgba(10, 10, 10, 0.72) 100%
+      ),
+      linear-gradient(
+        0deg,
+        rgba(10, 10, 10, 0.88) 0%,
+        rgba(10, 10, 10, 0.15) 70%
       );
   }
 
-  .headingText {
-    max-width: 380px;
+  .main h2 {
+    font-size: clamp(48px, 14vw, 64px);
+  }
 
+  .description p {
     font-size: 11px;
-
-    line-height:
-      1.8;
   }
 
-  .cards {
-    gap: 14px;
-  }
+  .button {
+    max-width: none;
 
-  .footer {
-    flex-wrap: wrap;
+    padding: 15px 16px;
 
-    gap: 10px;
-  }
-
-  .footerText {
-    width: 100%;
-  }
-
-  .backgroundNumber {
-    right: -15px;
-    bottom: -25px;
-
-    font-size:
-      clamp(
-        190px,
-        55vw,
-        320px
-      );
+    font-size: 9px;
   }
 }
 
-/* =========================================
-   MOBILE PEQUEÑO
-========================================= */
+/* =========================================================
+   VERY SMALL DEVICES
+========================================================= */
 
-@media (max-width: 420px) {
+@media (max-width: 360px) {
   .wrapper {
-    padding:
-      24px
-      16px
-      50px;
+    padding-left: 14px;
+    padding-right: 14px;
   }
 
-  .heading {
-    padding:
-      65px
-      0
-      45px;
+  .main h2 {
+    font-size: 47px;
   }
 
-  .title {
-    font-size:
-      clamp(
-        43px,
-        14vw,
-        62px
-      );
-  }
-
-  .footerText {
-    font-size: 6px;
-  }
-
-  .backgroundNumber {
-    font-size: 185px;
-  }
-}
-
-/* =========================================
-   REDUCED MOTION
-========================================= */
-
-@media (prefers-reduced-motion: reduce) {
-  .footer {
-    transition: none;
+  .content {
+    gap: 38px;
   }
 }

@@ -6,6 +6,8 @@ import "./globals.css";
 import StudioLoader from "@/components/StudioLoader/StudioLoader";
 import StudioNav from "@/components/StudioNav/StudioNav";
 import StudioSideRail from "@/components/studioRetail/StudioSideRail";
+import Footer from "@/components/Footer/Footer";
+import FooterDarkham from "@/components/Footer/Footer";
 
 const oswald = Oswald({
   variable: "--font-oswald",
@@ -32,6 +34,7 @@ export default function RootLayout({
         <StudioSideRail />
         <StudioNav />
         {children}
+        <FooterDarkham />
       </body>
     </html>
   );

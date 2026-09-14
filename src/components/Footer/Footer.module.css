@@ -1,0 +1,502 @@
+.footer {
+  position: relative;
+  width: 100%;
+
+  background: #202120;
+  color: #f3f2ee;
+
+  overflow: hidden;
+}
+
+.footer *,
+.footer *::before,
+.footer *::after {
+  box-sizing: border-box;
+}
+
+/* =========================
+   CONTENEDOR
+========================= */
+
+.container {
+  width: min(100%, 1440px);
+
+  margin: 0 auto;
+
+  padding: 92px 70px 34px;
+}
+
+/* =========================
+   CONTENIDO PRINCIPAL
+========================= */
+
+.main {
+  display: grid;
+
+  grid-template-columns:
+    minmax(150px, 0.8fr)
+    minmax(250px, 1.2fr)
+    minmax(150px, 0.75fr)
+    minmax(330px, 1.45fr);
+
+  gap: clamp(40px, 5vw, 90px);
+
+  align-items: start;
+}
+
+/* =========================
+   ETIQUETAS
+========================= */
+
+.columnLabel {
+  display: block;
+
+  margin-bottom: 17px;
+
+  color: #858781;
+
+  font-size: 13px;
+  font-weight: 400;
+
+  line-height: 1.4;
+}
+
+/* =========================
+   NAVEGACIÓN
+========================= */
+
+.nav {
+  display: flex;
+  flex-direction: column;
+
+  gap: 8px;
+}
+
+.navLink {
+  width: fit-content;
+
+  display: inline-flex;
+  align-items: center;
+
+  gap: 6px;
+
+  color: #e9e8e4;
+
+  font-size: 15px;
+  font-weight: 400;
+
+  line-height: 1.55;
+
+  text-decoration: none;
+
+  transition:
+    color 250ms ease,
+    gap 250ms ease;
+}
+
+.navIcon {
+  opacity: 0;
+
+  transform: translate(-4px, 4px);
+
+  transition:
+    opacity 250ms ease,
+    transform 250ms ease;
+}
+
+.navLink:hover {
+  color: #78836f;
+  gap: 9px;
+}
+
+.navLink:hover .navIcon {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+/* =========================
+   CONTACTO
+========================= */
+
+.contactList {
+  display: flex;
+  flex-direction: column;
+
+  gap: 8px;
+}
+
+.contactLink,
+.address {
+  color: #deddd9;
+
+  font-size: 14px;
+  font-weight: 400;
+
+  line-height: 1.55;
+
+  text-decoration: none;
+}
+
+.contactLink {
+  transition: color 250ms ease;
+}
+
+.contactLink:hover {
+  color: #78836f;
+}
+
+.address {
+  margin-top: 5px;
+
+  color: #a5a6a1;
+}
+
+/* =========================
+   SOCIAL
+========================= */
+
+.socialList {
+  display: flex;
+  flex-direction: column;
+
+  gap: 10px;
+}
+
+.socialLink {
+  width: fit-content;
+
+  display: flex;
+  align-items: center;
+
+  gap: 11px;
+
+  color: #deddd9;
+
+  font-size: 14px;
+  font-weight: 400;
+
+  line-height: 1.5;
+
+  text-decoration: none;
+
+  transition:
+    color 250ms ease,
+    transform 250ms ease;
+}
+
+.socialLink svg {
+  width: 18px;
+  height: 18px;
+
+  flex: 0 0 18px;
+
+  display: block;
+
+  color: currentColor;
+}
+
+.socialLink:hover {
+  color: #78836f;
+
+  transform: translateX(3px);
+}
+
+/* =========================
+   MARCA
+========================= */
+
+.brand {
+  width: 100%;
+
+  justify-self: end;
+
+  text-align: left;
+}
+
+.brandLink {
+  display: block;
+
+  width: 100%;
+
+  text-decoration: none;
+}
+
+/* =========================
+   LOGO IMAGEN
+========================= */
+
+.logoWrapper {
+  position: relative;
+
+  width: min(100%, 390px);
+
+  aspect-ratio: 3 / 1;
+
+  margin-left: auto;
+}
+
+.logo {
+  object-fit: contain;
+  object-position: right center;
+}
+
+/* =========================
+   FRASE
+========================= */
+
+.brandStatement {
+  margin: 23px 0 0;
+
+  color: #858781;
+
+  font-size: 12px;
+  font-weight: 400;
+
+  line-height: 1.65;
+
+  letter-spacing: 0.01em;
+
+  text-align: right;
+}
+
+/* =========================
+   DIVISOR
+========================= */
+
+.divider {
+  width: 100%;
+  height: 1px;
+
+  margin: 70px 0 20px;
+
+  background: rgba(255, 255, 255, 0.14);
+}
+
+/* =========================
+   PIE
+========================= */
+
+.bottom {
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  align-items: center;
+
+  gap: 30px;
+}
+
+.copyright,
+.credit {
+  color: #858781;
+
+  font-size: 12px;
+  font-weight: 400;
+
+  line-height: 1.5;
+}
+
+.credit {
+  text-align: right;
+}
+
+/* =========================
+   LAPTOP
+========================= */
+
+@media (max-width: 1200px) {
+  .container {
+    padding: 82px 55px 30px;
+  }
+
+  .main {
+    grid-template-columns:
+      minmax(130px, 0.75fr)
+      minmax(230px, 1.15fr)
+      minmax(130px, 0.7fr)
+      minmax(280px, 1.4fr);
+
+    gap: 38px;
+  }
+
+  .logoWrapper {
+    max-width: 330px;
+  }
+}
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 900px) {
+  .container {
+    padding: 75px 40px 30px;
+  }
+
+  .main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    row-gap: 55px;
+    column-gap: 50px;
+  }
+
+  .brand {
+    grid-column: 1 / -1;
+
+    justify-self: start;
+  }
+
+  .logoWrapper {
+    width: min(100%, 380px);
+
+    margin-left: 0;
+  }
+
+  .brandStatement {
+    display: none;
+  }
+
+  .divider {
+    margin-top: 55px;
+  }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+  .container {
+    padding: 62px 22px 26px;
+  }
+
+  .main {
+    display: flex;
+    flex-direction: column;
+
+    gap: 36px;
+  }
+
+  .navigation,
+  .contact,
+  .social,
+  .brand {
+    width: 100%;
+  }
+
+  .columnLabel {
+    margin-bottom: 13px;
+
+    font-size: 12px;
+  }
+
+  .nav {
+    gap: 6px;
+  }
+
+  .navLink {
+    font-size: 14px;
+  }
+
+  .contactList {
+    gap: 6px;
+  }
+
+  .contactLink,
+  .address {
+    font-size: 13px;
+  }
+
+  .socialList {
+    gap: 8px;
+  }
+
+  .socialLink {
+    font-size: 13px;
+  }
+
+  /* LOGO */
+
+  .brand {
+    margin-top: 10px;
+  }
+
+  .logoWrapper {
+    width: min(100%, 390px);
+
+    aspect-ratio: 3 / 1;
+
+    margin: 0;
+  }
+
+  .brandStatement {
+    display: block;
+
+    margin-top: 18px;
+
+    font-size: 11px;
+
+    text-align: left;
+  }
+
+  /* DIVISOR */
+
+  .divider {
+    margin: 46px 0 18px;
+  }
+
+  /* PIE */
+
+  .bottom {
+    display: flex;
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 7px;
+  }
+
+  .copyright,
+  .credit {
+    font-size: 10px;
+
+    text-align: left;
+  }
+}
+
+/* =========================
+   MOBILE PEQUEÑO
+========================= */
+
+@media (max-width: 380px) {
+  .container {
+    padding-left: 17px;
+    padding-right: 17px;
+  }
+
+  .logoWrapper {
+    width: 100%;
+  }
+
+  .brandStatement {
+    font-size: 10px;
+  }
+
+  .copyright,
+  .credit {
+    font-size: 9px;
+  }
+}
+
+/* =========================
+   REDUCIR MOVIMIENTO
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .navLink,
+  .navIcon,
+  .socialLink,
+  .contactLink {
+    transition: none;
+  }
+}

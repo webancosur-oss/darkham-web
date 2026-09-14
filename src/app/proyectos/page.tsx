@@ -1,160 +1,70 @@
-import Image from "next/image";
-import Link from "next/link";
+"use client";
+
+import { useMemo, useState } from "react";
+
+import ProjectFilters from "./components/ProjectFilters";
+import ProjectGrid from "./components/ProjectGrid";
+
+import {
+  projectCategories,
+  projects,
+} from "./components/ProjectData";
 
 import styles from "./ProjectsPage.module.css";
-import { projects } from "../../../data/projects";
 
 export default function ProjectsPage() {
+  const [activeCategory, setActiveCategory] = useState("Todos");
+
+  const filteredProjects = useMemo(() => {
+    if (activeCategory === "Todos") {
+      return projects;
+    }
+
+    return projects.filter(
+      (project) => project.category === activeCategory
+    );
+  }, [activeCategory]);
+
   return (
     <main className={styles.page}>
-      {/* =====================================
-          HEADER
-      ===================================== */}
-
       <section className={styles.header}>
         <div className={styles.headerTop}>
-          <span className={styles.headerNumber}>00</span>
+          <span className={styles.eyebrow}>
+            Studio Darkham / Proyectos
+          </span>
 
-          <span className={styles.headerLabel}>
-            PROYECTOS
+          <span className={styles.count}>
+            {filteredProjects.length
+              .toString()
+              .padStart(2, "0")}{" "}
+            proyectos
           </span>
         </div>
 
-        <div className={styles.headerContent}>
+        <div className={styles.heading}>
           <h1>
-            Arquitectura que
-            <span>responde.</span>
+            Arquitectura
+            <br />
+            que permanece.
           </h1>
 
           <p>
-            Una selección de proyectos desarrollados
-            desde una mirada arquitectónica,
-            técnica y conceptual.
+            Una selección de proyectos que exploran la relación
+            entre espacio, materia, luz y contexto.
           </p>
+        </div>
+
+        <div className={styles.filtersWrapper}>
+          <ProjectFilters
+            categories={projectCategories}
+            activeCategory={activeCategory}
+            onChange={setActiveCategory}
+          />
         </div>
       </section>
 
-      {/* =====================================
-          PROJECTS
-      ===================================== */}
-
       <section className={styles.projects}>
-        {projects.map((project, index) => {
-          const reverse = index % 2 !== 0;
-
-          return (
-            <article
-              key={project.slug}
-              className={`${styles.project} ${
-                reverse
-                  ? styles.projectReverse
-                  : ""
-              }`}
-            >
-              <Link
-                href={`/proyectos/${project.slug}`}
-                className={styles.projectLink}
-              >
-                {/* =================================
-                    IMAGE
-                ================================= */}
-
-                <div
-                  className={
-                    styles.projectImageWrapper
-                  }
-                >
-                  <Image
-                    src={project.image}
-                    alt={project.title}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 78vw"
-                    className={styles.projectImage}
-                  />
-
-                  <div
-                    className={
-                      styles.projectImageOverlay
-                    }
-                  />
-
-                  <span
-                    className={
-                      styles.projectView
-                    }
-                  >
-                    VER PROYECTO
-                  </span>
-                </div>
-
-                {/* =================================
-                    INFO
-                ================================= */}
-
-                <div className={styles.projectInfo}>
-                  <div className={styles.projectMeta}>
-                    <span
-                      className={
-                        styles.projectNumber
-                      }
-                    >
-                      {project.number}
-                    </span>
-
-                    <span
-                      className={
-                        styles.projectYear
-                      }
-                    >
-                      {project.year}
-                    </span>
-                  </div>
-
-                  <div className={styles.projectMain}>
-                    <h2>{project.title}</h2>
-
-                    <span
-                      className={
-                        styles.projectType
-                      }
-                    >
-                      {project.type}
-                    </span>
-
-                    <span
-                      className={
-                        styles.projectLocation
-                      }
-                    >
-                      {project.location}
-                    </span>
-                  </div>
-
-                  <span
-                    className={
-                      styles.projectArrow
-                    }
-                    aria-hidden="true"
-                  >
-                    ↗
-                  </span>
-                </div>
-              </Link>
-            </article>
-          );
-        })}
-      </section>
-
-      {/* =====================================
-          CLOSING
-      ===================================== */}
-
-      <section className={styles.closing}>
-        <span className={styles.closingLine} />
-
-        <p>
-          PROFUNDIDAD · PRECISIÓN · LUZ
-        </p>
+        <ProjectGrid projects={filteredProjects} />
       </section>
     </main>
   );

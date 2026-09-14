@@ -1,0 +1,425 @@
+.section {
+  --content-left-space: clamp(64px, 5.5vw, 96px);
+  --content-right-space: clamp(80px, 6vw, 110px);
+
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+
+  margin: 0;
+  padding-top: 150px;
+  padding-right: var(--content-right-space);
+  padding-bottom: 80px;
+  padding-left: var(--content-left-space);
+
+  background: #f5f5f2;
+  color: #111;
+
+  box-sizing: border-box;
+
+  overflow: hidden;
+}
+
+/* ----------------------------------------
+   TOP
+---------------------------------------- */
+
+.top {
+  display: grid;
+
+  grid-template-columns:
+    minmax(150px, 22%)
+    minmax(0, 78%);
+
+  gap: 24px;
+
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+
+  margin-bottom: 120px;
+}
+
+.label {
+  min-width: 0;
+
+  padding-top: 8px;
+}
+
+.label span {
+  display: block;
+
+  color: #777;
+
+  font-size: 9px;
+  font-weight: 500;
+  line-height: 1.2;
+
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+
+  white-space: nowrap;
+}
+
+.top h2 {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+
+  margin: 0;
+
+  color: #111;
+
+  font-size:
+    clamp(
+      64px,
+      8.5vw,
+      140px
+    );
+
+  font-weight: 500;
+
+  line-height: 0.82;
+
+  letter-spacing: -0.075em;
+
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+/* ----------------------------------------
+   BOTTOM
+---------------------------------------- */
+
+.bottom {
+  display: grid;
+
+  grid-template-columns:
+    minmax(150px, 22%)
+    minmax(0, 78%);
+
+  gap: 24px;
+
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.copy {
+  min-width: 0;
+
+  padding-top: 5px;
+}
+
+.copy p {
+  width: 100%;
+  max-width: 330px;
+
+  margin: 0;
+
+  color: #555;
+
+  font-size: 13px;
+  font-weight: 400;
+
+  line-height: 1.7;
+
+  overflow-wrap: break-word;
+}
+
+/* ----------------------------------------
+   IMAGE
+---------------------------------------- */
+
+.imageWrap {
+  position: relative;
+
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+
+  aspect-ratio: 16 / 8;
+
+  overflow: hidden;
+
+  background: #ddd;
+
+  box-sizing: border-box;
+}
+
+.image {
+  position: absolute !important;
+
+  inset: 0;
+
+  width: 100% !important;
+  height: 100% !important;
+
+  max-width: none !important;
+
+  object-fit: cover;
+
+  transition:
+    transform 900ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.imageWrap:hover .image {
+  transform: scale(1.02);
+}
+
+/* ----------------------------------------
+   LARGE DESKTOP
+---------------------------------------- */
+
+@media (min-width: 1600px) {
+  .section {
+    --content-left-space: 88px;
+    --content-right-space: 120px;
+
+    padding-top: 165px;
+    padding-bottom: 95px;
+  }
+
+  .top {
+    margin-bottom: 130px;
+  }
+
+  .top h2 {
+    font-size:
+      clamp(
+        70px,
+        8vw,
+        145px
+      );
+  }
+
+  .bottom {
+    gap: 26px;
+  }
+}
+
+/* ----------------------------------------
+   LAPTOP
+---------------------------------------- */
+
+@media (max-width: 1200px) {
+  .section {
+    --content-left-space: 58px;
+    --content-right-space: 78px;
+
+    padding-top: 120px;
+    padding-bottom: 70px;
+  }
+
+  .top,
+  .bottom {
+    grid-template-columns:
+      minmax(120px, 21%)
+      minmax(0, 79%);
+  }
+
+  .top {
+    margin-bottom: 90px;
+  }
+
+  .top h2 {
+    font-size:
+      clamp(
+        58px,
+        8.5vw,
+        105px
+      );
+  }
+}
+
+/* ----------------------------------------
+   TABLET
+---------------------------------------- */
+
+@media (max-width: 900px) {
+  .section {
+    --content-left-space: 38px;
+    --content-right-space: 58px;
+
+    padding-top: 100px;
+    padding-bottom: 60px;
+  }
+
+  .top,
+  .bottom {
+    display: block;
+  }
+
+  .top {
+    margin-bottom: 70px;
+  }
+
+  .label {
+    margin-bottom: 35px;
+  }
+
+  .top h2 {
+    max-width: 750px;
+
+    font-size:
+      clamp(
+        58px,
+        11vw,
+        100px
+      );
+  }
+
+  .bottom {
+    width: 100%;
+  }
+
+  .copy {
+    margin-bottom: 42px;
+    padding-top: 0;
+  }
+
+  .copy p {
+    max-width: 360px;
+  }
+
+  .imageWrap {
+    width: 100%;
+
+    aspect-ratio: 16 / 9;
+  }
+}
+
+/* ----------------------------------------
+   MOBILE
+---------------------------------------- */
+
+@media (max-width: 700px) {
+  .section {
+    --content-left-space: 20px;
+    --content-right-space: 20px;
+
+    padding-top: 82px;
+    padding-right: var(--content-right-space);
+    padding-bottom: 40px;
+    padding-left: var(--content-left-space);
+  }
+
+  .top {
+    margin-bottom: 62px;
+  }
+
+  .label {
+    margin-bottom: 30px;
+  }
+
+  .label span {
+    font-size: 8px;
+  }
+
+  .top h2 {
+    width: 100%;
+    max-width: 100%;
+
+    font-size:
+      clamp(
+        54px,
+        15.8vw,
+        88px
+      );
+
+    line-height: 0.84;
+
+    letter-spacing: -0.07em;
+  }
+
+  .bottom {
+    width: 100%;
+  }
+
+  .copy {
+    margin-bottom: 38px;
+  }
+
+  .copy p {
+    width: 100%;
+    max-width: 100%;
+
+    font-size: 13px;
+    line-height: 1.65;
+  }
+
+  .imageWrap {
+    width: 100%;
+    max-width: 100%;
+
+    aspect-ratio: 4 / 3;
+  }
+}
+
+/* ----------------------------------------
+   SMALL MOBILE
+---------------------------------------- */
+
+@media (max-width: 480px) {
+  .section {
+    --content-left-space: 16px;
+    --content-right-space: 16px;
+
+    padding-top: 72px;
+    padding-bottom: 35px;
+  }
+
+  .top {
+    margin-bottom: 55px;
+  }
+
+  .label {
+    margin-bottom: 27px;
+  }
+
+  .top h2 {
+    font-size:
+      clamp(
+        48px,
+        15vw,
+        70px
+      );
+  }
+
+  .copy {
+    margin-bottom: 32px;
+  }
+
+  .imageWrap {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+/* ----------------------------------------
+   VERY SMALL MOBILE
+---------------------------------------- */
+
+@media (max-width: 360px) {
+  .section {
+    --content-left-space: 14px;
+    --content-right-space: 14px;
+  }
+
+  .top h2 {
+    font-size: 48px;
+  }
+}
+
+/* ----------------------------------------
+   REDUCED MOTION
+---------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .image {
+    transition: none;
+  }
+
+  .imageWrap:hover .image {
+    transform: none;
+  }
+}

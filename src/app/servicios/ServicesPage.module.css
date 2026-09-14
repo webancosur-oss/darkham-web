@@ -1,0 +1,1089 @@
+.page {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  background: #f4f4f1;
+  color: #111;
+  font-family: inherit;
+}
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  min-height: 620px;
+  overflow: hidden;
+  background: #111;
+  color: #fff;
+}
+
+.heroImage {
+  position: absolute;
+  inset: 0;
+}
+
+.heroImage img {
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.02);
+}
+
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.68) 0%,
+      rgba(0, 0, 0, 0.3) 48%,
+      rgba(0, 0, 0, 0.1) 100%
+    ),
+    linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.48) 0%,
+      transparent 40%
+    );
+}
+
+.heroContent {
+  position: absolute;
+  left: clamp(28px, 7vw, 120px);
+  bottom: clamp(90px, 13vh, 150px);
+  width: min(850px, calc(100% - 160px));
+  z-index: 2;
+}
+
+.eyebrow {
+  display: block;
+  margin-bottom: 28px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  margin: 0;
+  max-width: 850px;
+  color: #fff;
+  font-size: clamp(64px, 9vw, 148px);
+  font-weight: 500;
+  line-height: 0.86;
+  letter-spacing: -0.075em;
+}
+
+.heroContent p {
+  width: min(420px, 100%);
+  margin: 36px 0 0;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.55;
+}
+
+.heroBottom {
+  position: absolute;
+  z-index: 2;
+  left: clamp(28px, 7vw, 120px);
+  right: clamp(28px, 7vw, 120px);
+  bottom: 32px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* =========================================================
+   GENERIC LABEL
+========================================================= */
+
+.sectionLabel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  color: #7d7d78;
+  font-size: 9px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* =========================================================
+   SERVICES
+========================================================= */
+
+.services {
+  width: 100%;
+  padding: clamp(110px, 12vw, 190px)
+    clamp(24px, 7vw, 120px)
+    clamp(110px, 13vw, 190px);
+
+  box-sizing: border-box;
+  background: #f4f4f1;
+  border-bottom: 1px solid #d8d8d3;
+}
+
+.servicesMain {
+  display: grid;
+  grid-template-columns: minmax(180px, 27%) minmax(0, 1fr);
+  gap: clamp(40px, 7vw, 120px);
+
+  margin-top: 85px;
+}
+
+.servicesIntro h2 {
+  margin: 0;
+
+  color: #111;
+  font-size: clamp(46px, 5.5vw, 88px);
+  font-weight: 500;
+  line-height: 0.91;
+  letter-spacing: -0.065em;
+}
+
+.servicesIntro p {
+  max-width: 330px;
+  margin: 38px 0 0;
+
+  color: #656560;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.serviceList {
+  width: 100%;
+}
+
+.serviceItem {
+  display: grid;
+  grid-template-columns: 55px minmax(0, 1fr);
+  gap: 25px;
+
+  padding: 28px 0 34px;
+  border-top: 1px solid #cecec9;
+}
+
+.serviceItem:last-child {
+  border-bottom: 1px solid #cecec9;
+}
+
+.serviceNumber {
+  padding-top: 4px;
+
+  color: #92928c;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+}
+
+.serviceInfo h3 {
+  margin: 0;
+
+  color: #111;
+  font-size: clamp(24px, 2.2vw, 34px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.serviceInfo p {
+  max-width: 500px;
+  margin: 13px 0 0;
+
+  color: #696964;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+/* =========================================================
+   PLANS
+========================================================= */
+
+.plans {
+  position: relative;
+  width: 100%;
+  padding: clamp(110px, 12vw, 170px)
+    clamp(24px, 5.5vw, 96px)
+    clamp(120px, 14vw, 200px);
+
+  box-sizing: border-box;
+  background:
+    linear-gradient(
+      rgba(17, 17, 17, 0.86),
+      rgba(17, 17, 17, 0.92)
+    ),
+    url("/portafolio/neo_eterna/vista2.png") center / cover no-repeat;
+
+  color: #fff;
+}
+
+.plansHeader {
+  display: grid;
+  grid-template-columns: minmax(150px, 22%) minmax(0, 1fr);
+  gap: 24px;
+}
+
+.plansHeader .sectionLabel {
+  color: #92928c;
+}
+
+.plansHeader h2 {
+  margin: 0;
+
+  color: #fff;
+  font-size: clamp(52px, 6.5vw, 100px);
+  font-weight: 500;
+  line-height: 0.88;
+  letter-spacing: -0.07em;
+}
+
+.plansHeader p {
+  max-width: 430px;
+  margin: 30px 0 0;
+
+  color: rgba(255, 255, 255, 0.58);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.planGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(14px, 2.5vw, 35px);
+
+  margin-top: 90px;
+}
+
+.plan {
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.planTop {
+  position: relative;
+  min-height: 125px;
+  padding: 28px 28px 35px;
+
+  box-sizing: border-box;
+}
+
+.planTop span {
+  display: block;
+  margin-bottom: 13px;
+
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.65;
+}
+
+.planTop h3 {
+  margin: 0;
+
+  font-size: clamp(24px, 2.4vw, 36px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.planBody {
+  min-height: 490px;
+  padding: 34px 28px 36px;
+  box-sizing: border-box;
+}
+
+.planIntro {
+  margin: 0;
+
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.plan ul {
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
+
+  margin: 30px 0 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.plan li {
+  position: relative;
+  padding-left: 16px;
+
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.plan li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 7px;
+
+  width: 4px;
+  height: 4px;
+
+  background: currentColor;
+}
+
+.planPurpose {
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid currentColor;
+  opacity: 0.8;
+}
+
+.planPurpose span {
+  display: block;
+
+  margin-bottom: 8px;
+
+  font-size: 8px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.planPurpose p {
+  margin: 0;
+
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+/* Umbra */
+
+.umbra .planTop {
+  background: #111;
+  color: #fff;
+}
+
+.umbra .planBody {
+  background: #f5f5f2;
+  color: #111;
+}
+
+/* Shadow */
+
+.shadow {
+  margin-top: 28px;
+}
+
+.shadow .planTop {
+  background: #788c73;
+  color: #fff;
+}
+
+.shadow .planBody {
+  background: #f5f5f2;
+  color: #111;
+}
+
+/* Dark */
+
+.dark {
+  margin-top: 58px;
+}
+
+.dark .planTop {
+  background: #f5f5f2;
+  color: #111;
+}
+
+.dark .planBody {
+  background: #080808;
+  color: #fff;
+}
+
+/* =========================================================
+   PROCESS
+========================================================= */
+
+.process {
+  width: 100%;
+  padding: clamp(120px, 13vw, 190px)
+    clamp(24px, 7vw, 120px)
+    clamp(120px, 14vw, 200px);
+
+  box-sizing: border-box;
+  background: #f4f4f1;
+}
+
+.processHeader {
+  display: grid;
+  grid-template-columns: minmax(150px, 22%) minmax(0, 1fr);
+  gap: 24px;
+}
+
+.processTitle h2 {
+  margin: 0;
+
+  font-size: clamp(56px, 7vw, 110px);
+  font-weight: 500;
+  line-height: 0.86;
+  letter-spacing: -0.07em;
+}
+
+.processTitle p {
+  max-width: 430px;
+  margin: 32px 0 0;
+
+  color: #686863;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.processList {
+  margin-top: 105px;
+}
+
+.phase {
+  display: grid;
+  grid-template-columns: 115px minmax(0, 1fr);
+  gap: clamp(30px, 5vw, 90px);
+
+  padding: 42px 0;
+  border-top: 1px solid #cecec9;
+}
+
+.phase:last-child {
+  border-bottom: 1px solid #cecec9;
+}
+
+.phaseNumber {
+  color: #92928c;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+}
+
+.phaseContent {
+  display: grid;
+  grid-template-columns: minmax(180px, 34%) minmax(0, 1fr);
+  gap: clamp(30px, 6vw, 100px);
+}
+
+.phaseContent h3 {
+  margin: 0;
+
+  font-size: clamp(30px, 3.2vw, 48px);
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+}
+
+.phaseDescription {
+  max-width: 470px;
+  margin: 0;
+
+  color: #656560;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.deliverables {
+  grid-column: 2;
+  margin-top: 30px;
+}
+
+.deliverables > span {
+  display: block;
+  margin-bottom: 15px;
+
+  color: #92928c;
+  font-size: 8px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.deliverables ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px 35px;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.deliverables li {
+  color: #353532;
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+.deliverables li::before {
+  content: "—";
+  margin-right: 8px;
+  color: #999994;
+}
+
+/* =========================================================
+   PLANNING / CONTROL
+========================================================= */
+
+.control {
+  display: grid;
+  grid-template-columns: minmax(0, 58%) minmax(0, 42%);
+
+  width: 100%;
+  min-height: 780px;
+
+  background: #111;
+  color: #fff;
+}
+
+.controlImage {
+  position: relative;
+  min-height: 600px;
+  overflow: hidden;
+}
+
+.controlImage img {
+  object-fit: cover;
+  object-position: center;
+}
+
+.controlContent {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  padding: clamp(60px, 7vw, 110px);
+  box-sizing: border-box;
+}
+
+.eyebrowDark {
+  display: block;
+
+  color: #8b8b86;
+  font-size: 9px;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.controlContent h2 {
+  margin: 45px 0 0;
+
+  font-size: clamp(52px, 5.5vw, 86px);
+  font-weight: 500;
+  line-height: 0.88;
+  letter-spacing: -0.065em;
+}
+
+.controlContent p {
+  max-width: 390px;
+  margin: 45px 0 0;
+
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.controlLine {
+  width: 100%;
+  max-width: 380px;
+  height: 1px;
+
+  margin-top: 55px;
+
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* =========================================================
+   CONTACT
+========================================================= */
+
+.contact {
+  width: 100%;
+  padding: clamp(120px, 15vw, 220px)
+    clamp(24px, 7vw, 120px);
+
+  box-sizing: border-box;
+  background: #788c73;
+  color: #fff;
+}
+
+.contactInner {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.contactInner > span {
+  display: block;
+
+  margin-bottom: 45px;
+
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.contact h2 {
+  margin: 0;
+
+  font-size: clamp(60px, 9vw, 140px);
+  font-weight: 500;
+  line-height: 0.84;
+  letter-spacing: -0.075em;
+}
+
+.contact a {
+  display: inline-block;
+
+  margin-top: 55px;
+
+  color: #fff;
+  font-size: 13px;
+  text-decoration: none;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+  padding-bottom: 8px;
+}
+
+/* =========================================================
+   LARGE DESKTOP
+========================================================= */
+
+@media (min-width: 1600px) {
+  .services,
+  .process {
+    padding-left: 92px;
+    padding-right: 120px;
+  }
+
+  .heroContent,
+  .heroBottom {
+    left: 92px;
+  }
+
+  .heroBottom {
+    right: 120px;
+  }
+}
+
+/* =========================================================
+   TABLET / SMALL LAPTOP
+========================================================= */
+
+@media (max-width: 1100px) {
+  .heroContent {
+    left: 58px;
+    width: calc(100% - 130px);
+  }
+
+  .heroBottom {
+    left: 58px;
+    right: 72px;
+  }
+
+  .services,
+  .process {
+    padding-left: 58px;
+    padding-right: 72px;
+  }
+
+  .servicesMain {
+    gap: 45px;
+  }
+
+  .plans {
+    padding-left: 58px;
+    padding-right: 58px;
+  }
+
+  .planGrid {
+    gap: 12px;
+  }
+
+  .planTop,
+  .planBody {
+    padding-left: 22px;
+    padding-right: 22px;
+  }
+
+  .phase {
+    grid-template-columns: 70px minmax(0, 1fr);
+  }
+
+  .phaseContent {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .deliverables {
+    grid-column: auto;
+    margin-top: 0;
+  }
+
+  .controlContent {
+    padding: 55px;
+  }
+}
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 900px) {
+  .hero {
+    min-height: 580px;
+  }
+
+  .heroContent {
+    left: 38px;
+    width: calc(100% - 80px);
+  }
+
+  .heroBottom {
+    left: 38px;
+    right: 58px;
+  }
+
+  .services,
+  .process {
+    padding-left: 38px;
+    padding-right: 58px;
+  }
+
+  .servicesMain {
+    grid-template-columns: 1fr;
+    gap: 70px;
+  }
+
+  .servicesIntro p {
+    max-width: 500px;
+  }
+
+  .plans {
+    padding-left: 38px;
+    padding-right: 38px;
+  }
+
+  .plansHeader,
+  .processHeader {
+    grid-template-columns: 1fr;
+    gap: 45px;
+  }
+
+  .planGrid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .plan,
+  .shadow,
+  .dark {
+    margin-top: 0;
+  }
+
+  .planBody {
+    min-height: auto;
+  }
+
+  .planTop {
+    min-height: auto;
+  }
+
+  .control {
+    grid-template-columns: 1fr;
+  }
+
+  .controlImage {
+    min-height: 550px;
+  }
+
+  .controlContent {
+    min-height: 600px;
+  }
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+  .hero {
+    height: 100svh;
+    min-height: 560px;
+  }
+
+  .heroImage img {
+    object-position: 58% center;
+  }
+
+  .heroOverlay {
+    background:
+      linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.66),
+        rgba(0, 0, 0, 0.18)
+      ),
+      linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.55),
+        transparent 55%
+      );
+  }
+
+  .heroContent {
+    left: 20px;
+    bottom: 100px;
+    width: calc(100% - 40px);
+  }
+
+  .hero h1 {
+    font-size: clamp(58px, 17vw, 88px);
+    line-height: 0.87;
+  }
+
+  .heroContent p {
+    max-width: 310px;
+    margin-top: 28px;
+    font-size: 12px;
+  }
+
+  .heroBottom {
+    left: 20px;
+    right: 20px;
+    bottom: 22px;
+    gap: 15px;
+  }
+
+  .heroBottom span:last-child {
+    text-align: right;
+  }
+
+  .services,
+  .process {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .servicesMain {
+    margin-top: 65px;
+    gap: 65px;
+  }
+
+  .servicesIntro h2 {
+    font-size: clamp(48px, 14vw, 72px);
+  }
+
+  .servicesIntro p {
+    margin-top: 25px;
+    font-size: 12px;
+  }
+
+  .serviceItem {
+    grid-template-columns: 35px minmax(0, 1fr);
+    gap: 15px;
+    padding: 24px 0 28px;
+  }
+
+  .serviceInfo h3 {
+    font-size: 27px;
+  }
+
+  .serviceInfo p {
+    font-size: 11px;
+  }
+
+  .plans {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .plansHeader h2,
+  .processTitle h2 {
+    font-size: clamp(54px, 15vw, 82px);
+  }
+
+  .planGrid {
+    margin-top: 60px;
+  }
+
+  .planBody {
+    padding: 28px 22px 32px;
+  }
+
+  .planTop {
+    padding: 24px 22px 28px;
+  }
+
+  .planIntro,
+  .plan li {
+    font-size: 11px;
+  }
+
+  .processList {
+    margin-top: 70px;
+  }
+
+  .phase {
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 15px;
+    padding: 34px 0;
+  }
+
+  .phaseContent h3 {
+    font-size: 32px;
+  }
+
+  .phaseDescription {
+    font-size: 11px;
+  }
+
+  .deliverables ul {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .deliverables li {
+    font-size: 10px;
+  }
+
+  .controlImage {
+    min-height: 420px;
+  }
+
+  .controlContent {
+    min-height: auto;
+    padding: 75px 20px 90px;
+  }
+
+  .controlContent h2 {
+    margin-top: 35px;
+    font-size: clamp(54px, 15vw, 82px);
+  }
+
+  .controlContent p {
+    margin-top: 35px;
+    font-size: 12px;
+  }
+
+  .contact {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .contact h2 {
+    font-size: clamp(56px, 16vw, 90px);
+  }
+
+  .contact a {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
+  .heroContent {
+    left: 16px;
+    width: calc(100% - 32px);
+  }
+
+  .heroBottom {
+    left: 16px;
+    right: 16px;
+  }
+
+  .services,
+  .process,
+  .plans {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .servicesMain {
+    margin-top: 55px;
+  }
+
+  .serviceInfo h3 {
+    font-size: 24px;
+  }
+
+  .planTop h3 {
+    font-size: 28px;
+  }
+
+  .planPurpose {
+    margin-top: 32px;
+  }
+
+  .phaseContent h3 {
+    font-size: 28px;
+  }
+
+  .controlContent {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .contact {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+/* =========================================================
+   VERY SMALL DEVICES
+========================================================= */
+
+@media (max-width: 360px) {
+  .hero h1 {
+    font-size: 54px;
+  }
+
+  .heroContent p {
+    max-width: 270px;
+  }
+
+  .serviceItem {
+    grid-template-columns: 30px minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .serviceInfo h3 {
+    font-size: 22px;
+  }
+
+  .planBody,
+  .planTop {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .phase {
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 10px;
+  }
+}

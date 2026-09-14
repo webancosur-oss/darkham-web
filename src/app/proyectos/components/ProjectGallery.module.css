@@ -1,0 +1,302 @@
+.gallery {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+
+  padding: 0 42px 150px;
+
+  background: #f4f4f1;
+  overflow: hidden;
+}
+
+/* -------------------------------------------------------
+   HEADER
+------------------------------------------------------- */
+
+.heading {
+  width: 100%;
+  max-width: 1500px;
+
+  margin: 0 auto 32px;
+
+  padding-top: 22px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  border-top: 1px solid #d6d6d2;
+
+  box-sizing: border-box;
+}
+
+.heading span {
+  display: block;
+
+  color: #777;
+
+  font-size: 9px;
+  font-weight: 500;
+  line-height: 1;
+
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* -------------------------------------------------------
+   GALLERY GRID
+------------------------------------------------------- */
+
+.grid {
+  width: 100%;
+  max-width: 1500px;
+
+  margin: 0 auto;
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 1fr);
+
+  gap: 18px;
+
+  box-sizing: border-box;
+}
+
+/* -------------------------------------------------------
+   IMAGE ITEM
+------------------------------------------------------- */
+
+.item {
+  position: relative;
+
+  width: 100%;
+  height: 620px;
+
+  min-width: 0;
+  min-height: 0;
+
+  margin: 0;
+  padding: 0;
+
+  overflow: hidden;
+
+  background: #dededb;
+
+  box-sizing: border-box;
+}
+
+.item.wide {
+  grid-column: 1 / -1;
+
+  width: 100%;
+  height: 760px;
+}
+
+.item.tall {
+  height: 760px;
+}
+
+/* -------------------------------------------------------
+   NEXT IMAGE
+------------------------------------------------------- */
+
+.image {
+  position: absolute !important;
+
+  inset: 0;
+
+  width: 100% !important;
+  height: 100% !important;
+
+  max-width: none !important;
+
+  object-fit: cover;
+
+  object-position: center;
+
+  transform: scale(1);
+
+  transition:
+    transform 900ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.item:hover .image {
+  transform: scale(1.025);
+}
+
+/* -------------------------------------------------------
+   LARGE SCREENS
+------------------------------------------------------- */
+
+@media (min-width: 1600px) {
+  .gallery {
+    padding-left: 50px;
+    padding-right: 50px;
+  }
+
+  .grid {
+    gap: 20px;
+  }
+
+  .item {
+    height: 680px;
+  }
+
+  .item.wide {
+    height: 820px;
+  }
+
+  .item.tall {
+    height: 820px;
+  }
+}
+
+/* -------------------------------------------------------
+   LAPTOP
+------------------------------------------------------- */
+
+@media (max-width: 1200px) {
+  .gallery {
+    padding-left: 30px;
+    padding-right: 30px;
+    padding-bottom: 110px;
+  }
+
+  .grid {
+    gap: 14px;
+  }
+
+  .item {
+    height: 540px;
+  }
+
+  .item.wide {
+    height: 660px;
+  }
+
+  .item.tall {
+    height: 660px;
+  }
+}
+
+/* -------------------------------------------------------
+   TABLET
+------------------------------------------------------- */
+
+@media (max-width: 900px) {
+  .gallery {
+    padding-left: 22px;
+    padding-right: 22px;
+    padding-bottom: 90px;
+  }
+
+  .heading {
+    margin-bottom: 24px;
+  }
+
+  .grid {
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(0, 1fr);
+
+    gap: 12px;
+  }
+
+  .item,
+  .item.tall {
+    height: 480px;
+  }
+
+  .item.wide {
+    height: 600px;
+  }
+}
+
+/* -------------------------------------------------------
+   MOBILE
+------------------------------------------------------- */
+
+@media (max-width: 700px) {
+  .gallery {
+    padding: 0 16px 75px;
+  }
+
+  .heading {
+    margin-bottom: 18px;
+    padding-top: 18px;
+  }
+
+  .heading span {
+    font-size: 8px;
+    letter-spacing: 0.13em;
+  }
+
+  .grid {
+    width: 100%;
+
+    display: grid;
+
+    grid-template-columns: 1fr;
+
+    gap: 10px;
+  }
+
+  .item,
+  .item.tall,
+  .item.wide {
+    grid-column: auto;
+
+    width: 100%;
+    height: 430px;
+  }
+
+  .item.wide {
+    height: 500px;
+  }
+}
+
+/* -------------------------------------------------------
+   MOBILE SMALL
+------------------------------------------------------- */
+
+@media (max-width: 480px) {
+  .gallery {
+    padding-left: 12px;
+    padding-right: 12px;
+    padding-bottom: 60px;
+  }
+
+  .grid {
+    gap: 8px;
+  }
+
+  .item,
+  .item.tall,
+  .item.wide {
+    height: 380px;
+  }
+
+  .item.wide {
+    height: 440px;
+  }
+
+  .heading span {
+    font-size: 7px;
+  }
+}
+
+/* -------------------------------------------------------
+   REDUCED MOTION
+------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .image {
+    transition: none;
+  }
+
+  .item:hover .image {
+    transform: none;
+  }
+}

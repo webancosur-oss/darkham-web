@@ -3,79 +3,106 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { ArrowUpRight, MessageCircle } from "lucide-react";
 
 import styles from "./StudioNav.module.css";
 
-const navItems = [
+const navigation = [
   {
-    label: "Inicio",
-    href: "/",
-  },
-  {
-    label: "Estudio",
+    title: "Estudio",
     href: "/estudio",
   },
   {
-    label: "Servicios",
+    title: "Servicios",
     href: "/servicios",
   },
   {
-    label: "Proceso",
-    href: "/proceso",
-  },
-  {
-    label: "Contacto",
+    title: "Contacto",
     href: "/contacto",
   },
 ];
 
-export default function StudioNav() {
-  const pathname = usePathname();
-  const [isOpen, setIsOpen] = useState(false);
+const whatsappNumber = "51966253873";
 
-  const toggleMenu = () => {
-    setIsOpen((value) => !value);
+const whatsappMessage = encodeURIComponent(
+  "Hola, Darkham. Me gustaría recibir información sobre sus servicios."
+);
+
+const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
+
+export default function Navbar() {
+  const pathname = usePathname();
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (menuOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [menuOpen]);
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, []);
+
+  const isActive = (href: string) => {
+    return (
+      pathname === href ||
+      pathname.startsWith(`${href}/`)
+    );
   };
 
   const closeMenu = () => {
-    setIsOpen(false);
-  };
-
-  const isActive = (href: string) => {
-    if (href === "/") {
-      return pathname === "/";
-    }
-
-    return pathname === href || pathname.startsWith(`${href}/`);
+    setMenuOpen(false);
   };
 
   return (
     <header className={styles.navbar}>
       <div className={styles.navbarInner}>
+
         {/* LOGO */}
         <Link
           href="/"
           className={styles.logo}
-          aria-label="Darkham - Inicio"
+          aria-label="Darkham Arquitectura"
           onClick={closeMenu}
         >
           <Image
             src="/brand/darkham-logo.svg"
-            alt="Darkham"
-            width={150}
-            height={50}
+            alt="Darkham Arquitectura"
+            width={124}
+            height={43}
             priority
             className={styles.logoImage}
           />
         </Link>
 
-        {/* DESKTOP NAV */}
+        {/* NAVEGACIÓN DESKTOP */}
         <nav
           className={styles.desktopNavigation}
           aria-label="Navegación principal"
         >
-          {navItems.map((item) => {
+          {navigation.map((item) => {
             const active = isActive(item.href);
 
             return (
@@ -85,62 +112,62 @@ export default function StudioNav() {
                 className={`${styles.navLink} ${
                   active ? styles.navLinkActive : ""
                 }`}
-                onClick={closeMenu}
                 aria-current={active ? "page" : undefined}
               >
-                {item.label}
+                {item.title}
               </Link>
             );
           })}
         </nav>
 
-        {/* IDIOMAS */}
-        <div className={styles.languages}>
-          <button
-            type="button"
-            className={styles.languageActive}
-          >
-            ESP
-          </button>
+        {/* WHATSAPP DESKTOP */}
+        <a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={styles.whatsapp}
+          aria-label="Escribir por WhatsApp"
+        >
+          <MessageCircle
+            size={16}
+            strokeWidth={1.6}
+            aria-hidden="true"
+          />
 
-          <span className={styles.languageDivider}>-</span>
+          <span>Contactanos</span>
+        </a>
 
-          <button
-            type="button"
-            className={styles.languageInactive}
-          >
-            ENG
-          </button>
-        </div>
-
-        {/* MOBILE */}
+        {/* BOTÓN MOBILE */}
         <button
           type="button"
           className={`${styles.mobileMenuButton} ${
-            isOpen ? styles.mobileMenuOpen : ""
+            menuOpen ? styles.mobileMenuOpen : ""
           }`}
-          onClick={toggleMenu}
-          aria-label={isOpen ? "Cerrar menú" : "Abrir menú"}
-          aria-expanded={isOpen}
-          aria-controls="darkham-mobile-menu"
+          onClick={() => setMenuOpen((current) => !current)}
+          aria-label={
+            menuOpen ? "Cerrar menú" : "Abrir menú"
+          }
+          aria-expanded={menuOpen}
+          aria-controls="mobile-navigation"
         >
           <span />
           <span />
         </button>
       </div>
 
-      {/* MOBILE MENU */}
+      {/* MENÚ MOBILE */}
       <div
-        id="darkham-mobile-menu"
+        id="mobile-navigation"
         className={`${styles.mobilePanel} ${
-          isOpen ? styles.mobilePanelOpen : ""
+          menuOpen ? styles.mobilePanelOpen : ""
         }`}
+        aria-hidden={!menuOpen}
       >
         <nav
           className={styles.mobileNavigation}
           aria-label="Navegación móvil"
         >
-          {navItems.map((item, index) => {
+          {navigation.map((item) => {
             const active = isActive(item.href);
 
             return (
@@ -148,27 +175,49 @@ export default function StudioNav() {
                 key={item.href}
                 href={item.href}
                 className={`${styles.mobileNavLink} ${
-                  active ? styles.mobileNavLinkActive : ""
+                  active
+                    ? styles.mobileNavLinkActive
+                    : ""
                 }`}
-                onClick={closeMenu}
-                tabIndex={isOpen ? 0 : -1}
                 aria-current={active ? "page" : undefined}
+                onClick={closeMenu}
               >
-                <span>{item.label}</span>
+                <span>{item.title}</span>
 
-                <small>0{index + 1}</small>
+                <ArrowUpRight
+                  size={22}
+                  strokeWidth={1.2}
+                  aria-hidden="true"
+                />
               </Link>
             );
           })}
         </nav>
 
-        <div className={styles.mobileLanguages}>
-          <span className={styles.languageActive}>ESP</span>
+        {/* WHATSAPP MOBILE */}
+        <a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={styles.mobileWhatsapp}
+          onClick={closeMenu}
+        >
+          <span className={styles.mobileWhatsappIcon}>
+            <MessageCircle
+              size={18}
+              strokeWidth={1.5}
+              aria-hidden="true"
+            />
+          </span>
 
-          <span className={styles.languageDivider}>-</span>
+          <span>Escríbenos por WhatsApp</span>
 
-          <span>ENG</span>
-        </div>
+          <ArrowUpRight
+            size={17}
+            strokeWidth={1.4}
+            aria-hidden="true"
+          />
+        </a>
       </div>
     </header>
   );

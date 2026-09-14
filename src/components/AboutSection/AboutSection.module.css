@@ -1,94 +1,96 @@
 .section {
   position: relative;
 
-  width: calc(100vw - 74px);
-  min-height: 100svh;
-
-  margin-left: 74px;
+  width: 100%;
+  max-width: 100%;
 
   overflow: hidden;
 
-  background: var(--color-background);
-  color: var(--color-dark);
+  background: #181918;
+  color: #f2f1ed;
+
+  box-sizing: border-box;
+
+  isolation: isolate;
 }
 
-/* =========================================
-   WRAPPER
-========================================= */
+.section *,
+.section *::before,
+.section *::after {
+  box-sizing: border-box;
+}
+
+/* =========================================================
+   CONTENEDOR
+========================================================= */
 
 .wrapper {
-  position: relative;
-  z-index: 2;
+  width: min(100%, 1440px);
+
+  margin: 0 auto;
+
+  padding: 120px 70px 110px;
 
   display: grid;
 
   grid-template-columns:
-    minmax(300px, 0.82fr)
-    minmax(420px, 1.18fr);
-
-  gap: clamp(50px, 7vw, 120px);
-
-  width: 100%;
-  min-height: 100svh;
-
-  padding:
-    120px
-    clamp(44px, 6vw, 110px);
-}
-
-/* =========================================
-   ANIMATION WRAPPER
-========================================= */
-
-.animationFull {
-  width: 100%;
-}
-
-/* =========================================
-   IMAGE
-========================================= */
-
-.imageColumn {
-  display: flex;
+    minmax(0, 1fr)
+    minmax(0, 0.92fr);
 
   align-items: center;
-  justify-content: center;
 
+  gap: clamp(60px, 7vw, 115px);
+}
+
+/* =========================================================
+   IMAGEN
+========================================================= */
+
+.imageColumn {
+  width: 100%;
   min-width: 0;
+}
+
+.animationFull {
+  display: block;
+
+  width: 100%;
 }
 
 .imageFrame {
   position: relative;
 
-  width: min(100%, 470px);
+  width: 100%;
 
-  height: min(
-    74svh,
-    720px
-  );
+  aspect-ratio: 0.88 / 1;
 
   overflow: hidden;
 
-  background: var(--color-dark);
+  background: #252624;
 }
 
 .image {
   object-fit: cover;
-  object-position: center;
 
-  transform: scale(1.015);
+  filter:
+    grayscale(100%)
+    contrast(1.05)
+    brightness(0.82);
+
+  transform: scale(1.01);
 
   transition:
-    transform 900ms cubic-bezier(
-      0.22,
-      1,
-      0.36,
-      1
-    );
+    transform 900ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 700ms ease;
 }
 
 .imageFrame:hover .image {
-  transform: scale(1.04);
+  transform: scale(1.045);
+
+  filter:
+    grayscale(78%)
+    contrast(1.04)
+    brightness(0.87);
 }
 
 .imageOverlay {
@@ -96,634 +98,684 @@
 
   inset: 0;
 
-  z-index: 1;
+  z-index: 2;
 
   pointer-events: none;
 
   background:
     linear-gradient(
       180deg,
-      rgba(22, 58, 59, 0) 48%,
-      rgba(22, 58, 59, 0.26) 100%
+      rgba(0, 0, 0, 0.02) 30%,
+      rgba(0, 0, 0, 0.52) 100%
     );
 }
 
-.imageLabel {
+/* =========================================================
+   CAPTION
+========================================================= */
+
+.imageCaption {
   position: absolute;
 
-  left: 20px;
-  bottom: 18px;
+  left: 30px;
+  bottom: 28px;
 
-  z-index: 2;
+  z-index: 3;
 
-  color: rgba(
-    245,
-    251,
-    246,
-    0.82
-  );
-
-  font-size: 8px;
-  font-weight: 500;
-
-  letter-spacing: 0.16em;
-  line-height: 1;
-
-  text-transform: uppercase;
-}
-
-/* =========================================
-   CONTENT
-========================================= */
-
-.contentColumn {
   display: flex;
-
-  flex-direction: column;
-  justify-content: center;
-
-  min-width: 0;
-
-  padding:
-    50px 0
-    40px;
-}
-
-/* =========================================
-   EYEBROW
-========================================= */
-
-.eyebrow {
-  display: inline-flex;
-
   align-items: center;
 
-  gap: 10px;
+  gap: 12px;
 
-  width: fit-content;
-
-  margin-bottom: 30px;
-
-  color: var(--color-primary);
+  color: rgba(255, 255, 255, 0.82);
 
   font-size: 9px;
-  font-weight: 700;
+  font-weight: 500;
 
-  letter-spacing: 0.18em;
-  line-height: 1;
+  line-height: 1.2;
+
+  letter-spacing: 0.2em;
 
   text-transform: uppercase;
 }
 
-.eyebrow::before {
-  content: "";
-
-  width: 25px;
+.captionLine {
+  width: 30px;
   height: 1px;
 
   flex: 0 0 auto;
 
-  background: var(--color-accent);
+  background: #78836f;
 }
 
-/* =========================================
-   TITLE
-========================================= */
+/* =========================================================
+   CONTENIDO
+========================================================= */
 
-.title {
-  max-width: 760px;
+.contentColumn {
+  width: 100%;
+  max-width: 590px;
 
-  color: var(--color-dark);
+  min-width: 0;
+}
 
-  font-size:
-    clamp(
-      52px,
-      6.2vw,
-      105px
-    );
+/* =========================================================
+   EYEBROW
+========================================================= */
 
+.eyebrow {
+  display: flex;
+  align-items: center;
+
+  gap: 16px;
+
+  margin-bottom: 42px;
+
+  color: #9b9d97;
+
+  font-size: 10px;
   font-weight: 500;
 
-  letter-spacing: -0.065em;
-  line-height: 0.88;
-}
+  line-height: 1.2;
 
-.title span {
-  color: var(--color-accent);
-}
-
-/* =========================================
-   INTRO
-========================================= */
-
-.introduction {
-  max-width: 610px;
-
-  margin-top: 42px;
-}
-
-.lead {
-  color: var(--color-dark);
-
-  font-size:
-    clamp(
-      18px,
-      1.55vw,
-      25px
-    );
-
-  font-weight: 400;
-
-  letter-spacing: -0.025em;
-  line-height: 1.42;
-}
-
-/* =========================================
-   TEXT
-========================================= */
-
-.textBlock {
-  display: grid;
-
-  grid-template-columns:
-    repeat(
-      2,
-      minmax(0, 1fr)
-    );
-
-  gap: 35px;
-
-  max-width: 720px;
-
-  margin-top: 30px;
-}
-
-.textBlock p {
-  color: var(--color-text-muted);
-
-  font-size:
-    clamp(
-      12px,
-      0.86vw,
-      14px
-    );
-
-  line-height: 1.75;
-}
-
-/* =========================================
-   PRINCIPLES
-========================================= */
-
-.principles {
-  display: grid;
-
-  grid-template-columns:
-    repeat(3, 1fr);
-
-  width: min(
-    560px,
-    100%
-  );
-
-  margin-top: 46px;
-
-  border-top:
-    1px solid
-    var(--color-border);
-
-  border-bottom:
-    1px solid
-    var(--color-border);
-}
-
-.principle {
-  display: flex;
-
-  flex-direction: column;
-
-  gap: 10px;
-
-  min-height: 78px;
-
-  padding:
-    18px 20px;
-
-  border-right:
-    1px solid
-    var(--color-border);
-}
-
-.principle:last-child {
-  border-right: 0;
-}
-
-.principleNumber {
-  color: var(--color-accent);
-
-  font-size: 8px;
-  font-weight: 600;
-
-  letter-spacing: 0.12em;
-  line-height: 1;
-}
-
-.principleText {
-  color: var(--color-dark);
-
-  font-size: 9px;
-  font-weight: 600;
-
-  letter-spacing: 0.12em;
-  line-height: 1;
+  letter-spacing: 0.24em;
 
   text-transform: uppercase;
 }
 
-/* =========================================
-   ABOUT BUTTON
-========================================= */
+.eyebrowLine {
+  width: 42px;
+  height: 1px;
+
+  flex: 0 0 auto;
+
+  background: #78836f;
+}
+
+/* =========================================================
+   TÍTULO
+========================================================= */
+
+.title {
+  width: 100%;
+
+  margin: 0;
+
+  color: #f4f3ef;
+
+  font-size: clamp(54px, 5.2vw, 78px);
+
+  font-weight: 300;
+
+  line-height: 0.98;
+
+  letter-spacing: -0.055em;
+
+  overflow-wrap: normal;
+}
+
+.title span {
+  color: #78836f;
+}
+
+/* =========================================================
+   TEXTO PRINCIPAL
+========================================================= */
+
+.lead {
+  width: 100%;
+  max-width: 520px;
+
+  margin: 38px 0 0;
+
+  color: #d9d9d4;
+
+  font-size: clamp(15px, 1.2vw, 17px);
+
+  font-weight: 400;
+
+  line-height: 1.75;
+
+  letter-spacing: 0;
+}
+
+/* =========================================================
+   TEXTO SECUNDARIO
+========================================================= */
+
+.textBlock {
+  width: 100%;
+  max-width: 520px;
+
+  margin-top: 34px;
+
+  padding-top: 28px;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.13);
+}
+
+.textBlock p {
+  width: 100%;
+
+  margin: 0 0 18px;
+
+  color: #a9aaa4;
+
+  font-size: 14px;
+
+  font-weight: 400;
+
+  line-height: 1.78;
+
+  letter-spacing: 0;
+}
+
+.textBlock p:last-child {
+  margin-bottom: 0;
+}
+
+/* =========================================================
+   PRINCIPIOS
+========================================================= */
+
+.principles {
+  width: 100%;
+  max-width: 520px;
+
+  margin-top: 34px;
+
+  padding-top: 21px;
+
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 12px 28px;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.13);
+}
+
+.principle {
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+
+  color: #d1d1cc;
+
+  font-size: 10px;
+  font-weight: 500;
+
+  line-height: 1.2;
+
+  letter-spacing: 0.17em;
+
+  text-transform: uppercase;
+}
+
+.principleDot {
+  width: 5px;
+  height: 5px;
+
+  flex: 0 0 auto;
+
+  border-radius: 50%;
+
+  background: #78836f;
+}
+
+/* =========================================================
+   BOTÓN
+========================================================= */
 
 .aboutButton {
   margin-top: 38px;
 }
 
-/* =========================================
-   BACKGROUND NUMBER
-========================================= */
-
-.backgroundNumberAnimation {
-  position: absolute;
-
-  right: -18px;
-  bottom: -28px;
-
-  z-index: 1;
-
-  display: block;
-
-  width: auto;
-
-  pointer-events: none;
-}
-
-.backgroundNumber {
-  color:
-    rgba(
-      22,
-      58,
-      59,
-      0.055
-    );
-
-  font-size:
-    clamp(
-      250px,
-      32vw,
-      540px
-    );
-
-  font-weight: 600;
-
-  letter-spacing: -0.1em;
-  line-height: 0.75;
-
-  user-select: none;
-  white-space: nowrap;
-}
-
-/* =========================================
-   BOTTOM LINE
-========================================= */
+/* =========================================================
+   LÍNEA INFERIOR
+========================================================= */
 
 .bottomLine {
-  position: absolute;
-
-  left: 42px;
-  right: 42px;
-  bottom: 24px;
-
-  z-index: 3;
+  width: min(calc(100% - 140px), 1300px);
 
   height: 1px;
 
-  background:
-    var(--color-border);
+  margin: 0 auto;
+
+  background: rgba(255, 255, 255, 0.1);
 }
 
 .bottomLine span {
-  position: absolute;
+  display: block;
 
-  left: 0;
-  top: -1px;
+  width: 80px;
+  height: 1px;
 
-  width: 38px;
-  height: 2px;
-
-  background:
-    var(--color-accent);
+  background: #78836f;
 }
 
-/* =========================================
-   TABLET
-========================================= */
+/* =========================================================
+   LAPTOP
+========================================================= */
 
-@media (max-width: 1024px) {
-  .section {
-    width: calc(100vw - 64px);
-    margin-left: 64px;
-  }
-
+@media (max-width: 1280px) {
   .wrapper {
-    grid-template-columns:
-      minmax(250px, 0.8fr)
-      minmax(340px, 1.2fr);
+    padding: 105px 55px 95px;
 
-    gap: 48px;
-
-    padding:
-      100px 42px;
-  }
-
-  .imageFrame {
-    width: 100%;
-
-    height: min(
-      68svh,
-      620px
-    );
-  }
-
-  .contentColumn {
-    padding:
-      35px 0
-      30px;
-  }
-
-  .eyebrow {
-    margin-bottom: 24px;
+    gap: 65px;
   }
 
   .title {
-    font-size:
-      clamp(
-        46px,
-        6.8vw,
-        80px
-      );
+    font-size: clamp(50px, 5.5vw, 70px);
   }
 
   .lead {
-    font-size:
-      clamp(
-        16px,
-        1.8vw,
-        21px
-      );
-  }
-
-  .introduction {
-    margin-top: 32px;
-  }
-
-  .textBlock {
-    gap: 22px;
-  }
-
-  .principles {
     margin-top: 34px;
-  }
 
-  .backgroundNumberAnimation {
-    right: -14px;
-    bottom: -22px;
-  }
-
-  .backgroundNumber {
-    font-size:
-      clamp(
-        220px,
-        30vw,
-        420px
-      );
-  }
-
-  .bottomLine {
-    left: 30px;
-    right: 30px;
-  }
-}
-
-/* =========================================
-   MOBILE
-========================================= */
-
-@media (max-width: 768px) {
-  .section {
-    width: 100vw;
-    min-height: auto;
-    margin-left: 0;
-  }
-
-  .wrapper {
-    display: flex;
-
-    flex-direction: column;
-
-    gap: 48px;
-
-    min-height: auto;
-
-    padding:
-      92px 22px
-      80px;
-  }
-
-  .imageColumn {
-    width: 100%;
-  }
-
-  .animationFull {
-    width: 100%;
-  }
-
-  .imageFrame {
-    width: 100%;
-
-    height: min(
-      72svh,
-      650px
-    );
-  }
-
-  .contentColumn {
-    padding: 0;
-  }
-
-  .eyebrow {
-    margin-bottom: 22px;
-  }
-
-  .title {
-    font-size:
-      clamp(
-        47px,
-        14vw,
-        74px
-      );
-
-    line-height: 0.9;
-  }
-
-  .introduction {
-    margin-top: 28px;
-  }
-
-  .lead {
-    font-size:
-      clamp(
-        17px,
-        4.5vw,
-        21px
-      );
-
-    line-height: 1.45;
+    font-size: 15px;
   }
 
   .textBlock {
-    grid-template-columns: 1fr;
-
-    gap: 18px;
-
-    margin-top: 25px;
+    margin-top: 29px;
   }
 
   .textBlock p {
-    font-size: 12px;
-    line-height: 1.7;
+    font-size: 13px;
   }
 
   .principles {
-    width: 100%;
-    margin-top: 32px;
+    margin-top: 30px;
+  }
+
+  .aboutButton {
+    margin-top: 34px;
+  }
+
+  .bottomLine {
+    width: calc(100% - 110px);
+  }
+}
+
+/* =========================================================
+   TABLET LANDSCAPE
+========================================================= */
+
+@media (max-width: 1024px) {
+  .wrapper {
+    padding: 90px 45px 85px;
+
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(0, 0.95fr);
+
+    gap: 45px;
+  }
+
+  .contentColumn {
+    max-width: 520px;
+  }
+
+  .eyebrow {
+    margin-bottom: 34px;
+  }
+
+  .title {
+    font-size: clamp(44px, 6vw, 62px);
+
+    line-height: 1;
+  }
+
+  .lead {
+    margin-top: 29px;
+
+    font-size: 14px;
+
+    line-height: 1.72;
+  }
+
+  .textBlock {
+    margin-top: 26px;
+
+    padding-top: 24px;
+  }
+
+  .textBlock p {
+    font-size: 12.5px;
+
+    line-height: 1.75;
+  }
+
+  .principles {
+    margin-top: 27px;
+
+    gap: 10px 20px;
   }
 
   .principle {
-    min-height: 70px;
-
-    padding:
-      15px 12px;
-  }
-
-  .principleText {
-    font-size: 7px;
-    letter-spacing: 0.08em;
+    font-size: 9px;
   }
 
   .aboutButton {
     margin-top: 30px;
   }
 
-  .backgroundNumberAnimation {
-    right: -8px;
-    bottom: -6px;
-  }
-
-  .backgroundNumber {
-    font-size:
-      clamp(
-        180px,
-        55vw,
-        300px
-      );
-  }
-
-  .bottomLine {
-    left: 20px;
-    right: 20px;
-    bottom: 18px;
+  .imageFrame {
+    aspect-ratio: 0.82 / 1;
   }
 }
 
-/* =========================================
-   MOBILE PEQUEÑO
-========================================= */
+/* =========================================================
+   TABLET
+========================================================= */
 
-@media (max-width: 420px) {
+@media (max-width: 768px) {
   .wrapper {
-    padding:
-      82px 16px
-      65px;
+    width: 100%;
+
+    padding: 80px 30px 70px;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 55px;
+  }
+
+  .imageColumn {
+    width: 100%;
+
+    order: 1;
+  }
+
+  .contentColumn {
+    width: 100%;
+    max-width: 680px;
+
+    order: 2;
   }
 
   .imageFrame {
-    height:
-      min(
-        68svh,
-        570px
-      );
+    width: 100%;
+
+    max-width: 680px;
+
+    aspect-ratio: 1 / 0.9;
   }
 
   .eyebrow {
-    font-size: 8px;
+    margin-bottom: 30px;
+
+    font-size: 9px;
+  }
+
+  .eyebrowLine {
+    width: 34px;
+  }
+
+  .title {
+    font-size: clamp(45px, 9vw, 64px);
+
+    line-height: 0.99;
+  }
+
+  .lead {
+    max-width: 590px;
+
+    margin-top: 27px;
+
+    font-size: 15px;
+
+    line-height: 1.75;
+  }
+
+  .textBlock {
+    max-width: 590px;
+
+    margin-top: 28px;
+
+    padding-top: 25px;
+  }
+
+  .textBlock p {
+    font-size: 13px;
+
+    line-height: 1.75;
+  }
+
+  .principles {
+    max-width: 590px;
+
+    margin-top: 29px;
+
+    padding-top: 20px;
+  }
+
+  .aboutButton {
+    margin-top: 32px;
+  }
+
+  .bottomLine {
+    width: calc(100% - 60px);
+  }
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+  .wrapper {
+    padding: 65px 18px 55px;
+
+    gap: 45px;
+  }
+
+  .imageFrame {
+    aspect-ratio: 0.92 / 1;
+  }
+
+  .imageCaption {
+    left: 18px;
+    bottom: 18px;
+
+    gap: 9px;
+
+    font-size: 7px;
 
     letter-spacing: 0.15em;
   }
 
+  .captionLine {
+    width: 22px;
+  }
+
+  .eyebrow {
+    gap: 12px;
+
+    margin-bottom: 26px;
+
+    font-size: 8px;
+
+    letter-spacing: 0.18em;
+  }
+
+  .eyebrowLine {
+    width: 27px;
+  }
+
   .title {
-    font-size:
-      clamp(
-        43px,
-        14vw,
-        62px
-      );
+    width: 100%;
+
+    font-size: clamp(39px, 11.8vw, 54px);
+
+    line-height: 1;
+
+    letter-spacing: -0.05em;
   }
 
   .lead {
-    font-size: 16px;
+    width: 100%;
+    max-width: 100%;
+
+    margin-top: 25px;
+
+    color: #d1d2cd;
+
+    font-size: 13px;
+
+    line-height: 1.78;
+  }
+
+  .textBlock {
+    width: 100%;
+    max-width: 100%;
+
+    margin-top: 26px;
+
+    padding-top: 21px;
   }
 
   .textBlock p {
-    font-size: 11px;
+    font-size: 12px;
+
+    line-height: 1.75;
+  }
+
+  .principles {
+    width: 100%;
+    max-width: 100%;
+
+    margin-top: 26px;
+
+    padding-top: 19px;
+
+    gap: 12px 18px;
   }
 
   .principle {
-    min-height: 64px;
+    font-size: 8px;
 
-    padding:
-      13px 9px;
+    letter-spacing: 0.12em;
   }
 
-  .principleNumber {
-    font-size: 7px;
-  }
-
-  .principleText {
-    font-size: 6.5px;
+  .principleDot {
+    width: 4px;
+    height: 4px;
   }
 
   .aboutButton {
-    margin-top: 26px;
-  }
-
-  .backgroundNumberAnimation {
-    right: -5px;
-    bottom: -4px;
-  }
-
-  .backgroundNumber {
-    font-size: 190px;
+    margin-top: 29px;
   }
 
   .bottomLine {
-    left: 16px;
-    right: 16px;
+    width: calc(100% - 36px);
+  }
+
+  .bottomLine span {
+    width: 55px;
   }
 }
 
-/* =========================================
-   REDUCED MOTION
-========================================= */
+/* =========================================================
+   MOBILE PEQUEÑO
+========================================================= */
+
+@media (max-width: 420px) {
+  .wrapper {
+    padding: 58px 14px 48px;
+
+    gap: 38px;
+  }
+
+  .imageFrame {
+    aspect-ratio: 0.88 / 1;
+  }
+
+  .title {
+    font-size: clamp(36px, 11.8vw, 48px);
+
+    letter-spacing: -0.045em;
+  }
+
+  .lead {
+    margin-top: 23px;
+
+    font-size: 12px;
+
+    line-height: 1.75;
+  }
+
+  .textBlock {
+    margin-top: 23px;
+
+    padding-top: 19px;
+  }
+
+  .textBlock p {
+    margin-bottom: 15px;
+
+    font-size: 11px;
+
+    line-height: 1.75;
+  }
+
+  .principles {
+    margin-top: 24px;
+
+    padding-top: 18px;
+
+    gap: 10px 15px;
+  }
+
+  .principle {
+    font-size: 7.5px;
+  }
+
+  .aboutButton {
+    margin-top: 27px;
+  }
+
+  .bottomLine {
+    width: calc(100% - 28px);
+  }
+}
+
+/* =========================================================
+   TELÉFONOS MUY PEQUEÑOS
+========================================================= */
+
+@media (max-width: 360px) {
+  .wrapper {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .title {
+    font-size: 35px;
+
+    line-height: 1.02;
+  }
+
+  .lead {
+    font-size: 11.5px;
+  }
+
+  .textBlock p {
+    font-size: 10.5px;
+  }
+
+  .principle {
+    font-size: 7px;
+  }
+
+  .bottomLine {
+    width: calc(100% - 24px);
+  }
+}
+
+/* =========================================================
+   ACCESIBILIDAD
+========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
   .image {
