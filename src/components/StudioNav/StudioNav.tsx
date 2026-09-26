@@ -21,6 +21,10 @@ const navigation = [
     title: "Contacto",
     href: "/contacto",
   },
+  {
+    title: "Portafolio",
+    href: "/proyectos",
+  },
 ];
 
 const whatsappNumber = "51966253873";

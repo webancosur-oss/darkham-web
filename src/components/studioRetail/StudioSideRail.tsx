@@ -127,54 +127,75 @@ export default function StudioSideRail() {
     pathname.startsWith("/proyectos/");
 
   return (
-    <aside className={styles.rail}>
-      {/* TOP */}
-
-      <div className={styles.railTop}>
-        <span className={styles.topLine} />
-      </div>
-
-      {/* PORTAFOLIO */}
-
+    <>
+      {/* ============================================================
+          MOBILE PORTAFOLIO
+      ============================================================ */}
       <Link
         href="/proyectos"
-        className={`${styles.projectsLabel} ${
+        className={`${styles.mobilePortfolio} ${
           isProjectsActive
-            ? styles.projectsLabelActive
+            ? styles.mobilePortfolioActive
             : ""
         }`}
-        aria-label="Ver proyectos"
+        aria-label="Ver portafolio"
         aria-current={
           isProjectsActive
             ? "page"
             : undefined
         }
       >
-        <span>PORTAFOLIO</span>
+        PORTAFOLIO
       </Link>
 
-      {/* MIDDLE */}
+      {/* ============================================================
+          DESKTOP SIDE RAIL
+      ============================================================ */}
+      <aside className={styles.rail}>
+        {/* TOP */}
+        <div className={styles.railTop}>
+          <span className={styles.topLine} />
+        </div>
 
-      <div className={styles.railMiddle}>
-        <span />
-      </div>
+        {/* PORTAFOLIO */}
+        <Link
+          href="/proyectos"
+          className={`${styles.projectsLabel} ${
+            isProjectsActive
+              ? styles.projectsLabelActive
+              : ""
+          }`}
+          aria-label="Ver proyectos"
+          aria-current={
+            isProjectsActive
+              ? "page"
+              : undefined
+          }
+        >
+          <span>PORTAFOLIO</span>
+        </Link>
 
-      {/* REDES SOCIALES */}
+        {/* MIDDLE */}
+        <div className={styles.railMiddle}>
+          <span />
+        </div>
 
-      <div className={styles.socials}>
-        {socials.map((social) => (
-          <a
-            key={social.label}
-            href={social.href}
-            aria-label={social.label}
-            className={styles.socialLink}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <SocialIcon label={social.label} />
-          </a>
-        ))}
-      </div>
-    </aside>
+        {/* REDES SOCIALES */}
+        <div className={styles.socials}>
+          {socials.map((social) => (
+            <a
+              key={social.label}
+              href={social.href}
+              aria-label={social.label}
+              className={styles.socialLink}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <SocialIcon label={social.label} />
+            </a>
+          ))}
+        </div>
+      </aside>
+    </>
   );
 }
