@@ -13,13 +13,10 @@ import {
 import styles from "./ProjectsPage.module.css";
 
 export default function ProjectsPage() {
-  const [activeCategory, setActiveCategory] = useState("Todos");
+  // Edificios es el filtro inicial
+  const [activeCategory, setActiveCategory] = useState("Edificios");
 
   const filteredProjects = useMemo(() => {
-    if (activeCategory === "Todos") {
-      return projects;
-    }
-
     return projects.filter(
       (project) => project.category === activeCategory
     );

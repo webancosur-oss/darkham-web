@@ -38,6 +38,7 @@ export default function ProjectGallery({
               src={image.src}
               alt={image.alt}
               fill
+              
               sizes="(max-width: 768px) 100vw, 70vw"
               className={styles.image}
             />

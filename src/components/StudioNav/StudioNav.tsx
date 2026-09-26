@@ -93,6 +93,7 @@ export default function Navbar() {
             width={124}
             height={43}
             priority
+            
             className={styles.logoImage}
           />
         </Link>

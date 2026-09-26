@@ -34,6 +34,7 @@ export default function AboutSection() {
                 src="/media/about.jpeg"
                 alt="Arquitectura Darkham"
                 fill
+                
                 sizes="(max-width: 768px) 100vw, 48vw"
                 className={styles.image}
               />

@@ -211,6 +211,7 @@ export default function FooterDarkham() {
                   src="/brand/darkham-logo.svg"
                   alt="Darkham Arquitectura"
                   fill
+                  
                   sizes="(max-width: 600px) 80vw, 360px"
                   className={styles.logo}
                 />

@@ -148,11 +148,12 @@ export default function ServiciosPage() {
       <section className={styles.hero}>
         <div className={styles.heroImage}>
           <Image
-            src="/portafolio/neo_eterna/vista1.png"
+            src="/portafolio/edificios/neo_eterna/vista1.png"
             alt="Arquitectura Studio Darkham"
             fill
             priority
             sizes="100vw"
+            
           />
         </div>
 
@@ -328,9 +329,10 @@ export default function ServiciosPage() {
       <section className={styles.control}>
         <div className={styles.controlImage}>
           <Image
-            src="/portafolio/neo_rivera/vista_frontal.png"
+            src="/portafolio/edificios/neo_rivera/vista_frontal.png"
             alt="Proyecto arquitectónico Darkham"
             fill
+            
             sizes="(max-width: 900px) 100vw, 58vw"
           />
         </div>

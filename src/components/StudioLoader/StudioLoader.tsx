@@ -154,6 +154,7 @@ export default function StudioLoader({
               alt="Darkham"
               width={300}
               height={120}
+              
               priority
               className={styles.logo}
             />

@@ -32,6 +32,7 @@ export default function StudioApproach() {
             src="/media/studio/approuch.jpg"
             alt="Detalle arquitectónico de Studio Darkham"
             fill
+            
             sizes="(max-width: 800px) 100vw, 78vw"
             className={styles.image}
           />

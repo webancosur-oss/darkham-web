@@ -11,6 +11,7 @@ export default function StudioHero() {
           fill
           priority
           sizes="100vw"
+          
           className={styles.image}
         />
 

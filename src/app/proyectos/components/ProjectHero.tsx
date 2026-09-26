@@ -22,6 +22,7 @@ export default function ProjectHero({
           alt={`${project.title} — Studio Darkham`}
           fill
           priority
+          
           sizes="100vw"
           className={styles.image}
         />

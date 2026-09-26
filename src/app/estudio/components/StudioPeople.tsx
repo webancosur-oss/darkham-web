@@ -46,6 +46,7 @@ export default function StudioPeople() {
                 src={person.image}
                 alt={person.name}
                 fill
+                
                 sizes="(max-width: 700px) 82vw, 38vw"
                 className={styles.image}
               />

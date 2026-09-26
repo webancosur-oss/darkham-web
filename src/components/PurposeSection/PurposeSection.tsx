@@ -56,6 +56,7 @@ export default function PurposeSection() {
               src={principle.image}
               alt=""
               fill
+              
               sizes="100vw"
               className={styles.backgroundImage}
               priority={index === 0}
