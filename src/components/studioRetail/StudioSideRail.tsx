@@ -18,10 +18,7 @@ const socials = [
     label: "TikTok",
     href: "https://www.tiktok.com/@darkhamstudio_",
   },
-  {
-    label: "LinkedIn",
-    href: "https://www.linkedin.com/",
-  },
+
 ];
 
 function InstagramIcon() {
@@ -86,18 +83,18 @@ function TikTokIcon() {
   );
 }
 
-function LinkedinIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      aria-hidden="true"
-      fill="currentColor"
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      <path d="M5.2 7.1A1.8 1.8 0 1 0 5.2 3.5a1.8 1.8 0 0 0 0 3.6ZM3.7 20.5h3V9h-3v11.5ZM9 9v11.5h3v-5.7c0-1.5.3-3 2.2-3 1.9 0 1.9 1.8 1.9 3.1v5.6h3v-6.3c0-3.1-.7-5.5-4.5-5.5-1.8 0-3 .9-3.5 1.8h-.1V9H9Z" />
-    </svg>
-  );
-}
+// function LinkedinIcon() {
+//   return (
+//     <svg
+//       viewBox="0 0 24 24"
+//       aria-hidden="true"
+//       fill="currentColor"
+//       xmlns="http://www.w3.org/2000/svg"
+//     >
+//       <path d="M5.2 7.1A1.8 1.8 0 1 0 5.2 3.5a1.8 1.8 0 0 0 0 3.6ZM3.7 20.5h3V9h-3v11.5ZM9 9v11.5h3v-5.7c0-1.5.3-3 2.2-3 1.9 0 1.9 1.8 1.9 3.1v5.6h3v-6.3c0-3.1-.7-5.5-4.5-5.5-1.8 0-3 .9-3.5 1.8h-.1V9H9Z" />
+//     </svg>
+//   );
+// }
 
 function SocialIcon({
   label,
@@ -116,7 +113,7 @@ function SocialIcon({
     return <TikTokIcon />;
   }
 
-  return <LinkedinIcon />;
+  // return <LinkedinIcon />;
 }
 
 export default function StudioSideRail() {
