@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+
 import AboutSection from "@/components/AboutSection/AboutSection";
 import Hero from "@/components/Hero/Hero";
 import PlansSection from "@/components/Plansection/PlansSection";
@@ -6,6 +8,10 @@ import MissionVisionSection from "@/components/MissionVisionSection/MissionVisio
 import ValuesSection from "@/components/ValuesSection/ValuesSection";
 import LocationSection from "@/components/LocationSection/LocationSection";
 import FloatingActions from "@/components/FloatingActionButton/FloatingActions";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 export default function Home() {
   return (

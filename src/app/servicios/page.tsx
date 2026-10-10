@@ -1,5 +1,23 @@
 import Image from "next/image";
+import type { Metadata } from "next";
+
+import JsonLd from "@/components/JsonLd/JsonLd";
+import {
+  absoluteUrl,
+  breadcrumbJsonLd,
+  organizationId,
+  pageMetadata,
+} from "@/lib/site";
+
 import styles from "./ServicesPage.module.css";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Servicios de arquitectura",
+  description:
+    "Estudios preliminares, proyectos inmobiliarios, diseño de viviendas, visualización 3D y anteproyectos en Huancayo. Planes Umbra, Shadow y Dark para inversionistas y desarrolladores.",
+  path: "/servicios",
+  image: "/portafolio/edificios/neo_eterna/vista1.png",
+});
 
 const services = [
   {
@@ -141,9 +159,45 @@ const process = [
   },
 ];
 
+const servicesJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "OfferCatalog",
+  name: "Servicios de arquitectura Darkham",
+  url: absoluteUrl("/servicios"),
+  itemListElement: [
+    ...services.map((service) => ({
+      "@type": "Offer",
+      itemOffered: {
+        "@type": "Service",
+        name: service.title,
+        description: service.description,
+        serviceType: "Arquitectura",
+        provider: { "@id": organizationId },
+        areaServed: "Huancayo, Junín, Perú",
+      },
+    })),
+    ...plans.map((plan) => ({
+      "@type": "Offer",
+      itemOffered: {
+        "@type": "Service",
+        name: plan.name,
+        description: `${plan.type}. ${plan.purpose}`,
+        provider: { "@id": organizationId },
+      },
+    })),
+  ],
+};
+
 export default function ServiciosPage() {
   return (
     <main className={styles.page}>
+      <JsonLd data={servicesJsonLd} />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Inicio", path: "/" },
+          { name: "Servicios", path: "/servicios" },
+        ])}
+      />
       {/* HERO */}
       <section className={styles.hero}>
         <div className={styles.heroImage}>

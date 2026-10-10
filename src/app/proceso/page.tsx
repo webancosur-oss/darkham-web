@@ -1,3 +1,10 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Proceso",
+  robots: { index: false, follow: true },
+};
+
 export default function ProcesoPage() {
   return (
     <main>

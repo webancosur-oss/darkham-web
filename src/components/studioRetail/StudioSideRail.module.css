@@ -376,12 +376,56 @@
 }
 
 /* =========================================
+   MOBILE PORTAFOLIO
+   Solo visible en móvil (el rail se oculta).
+   Fixed para no ocupar espacio en el flujo.
+========================================= */
+
+.mobilePortfolio {
+  display: none;
+}
+
+/* =========================================
    MOBILE
 ========================================= */
 
 @media (max-width: 768px) {
   .rail {
     display: none;
+  }
+
+  .mobilePortfolio {
+    position: fixed;
+
+    top: 50%;
+    left: 0;
+
+    z-index: 4000;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 26px;
+    padding: 16px 0;
+
+    background: #000000;
+    color: #ffffff;
+
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    line-height: 1;
+
+    text-decoration: none;
+
+    writing-mode: vertical-rl;
+    transform: translateY(-50%) rotate(180deg);
+  }
+
+  .mobilePortfolioActive {
+    color: var(--color-accent);
   }
 }
 
