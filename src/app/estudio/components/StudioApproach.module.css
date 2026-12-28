@@ -79,7 +79,7 @@
 
   font-weight: 500;
 
-  line-height: 0.82;
+  line-height: 1.06;
 
   letter-spacing: -0.075em;
 
@@ -327,7 +327,7 @@
         88px
       );
 
-    line-height: 0.84;
+    line-height: 1.06;
 
     letter-spacing: -0.07em;
   }

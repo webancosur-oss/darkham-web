@@ -29,6 +29,13 @@
   --container-width: 1440px;
 
   /* =========================================
+     BARRAS FIJAS
+  ========================================= */
+
+  --rail-width: 74px;
+  --nav-height: 80px;
+
+  /* =========================================
      RADIOS
   ========================================= */
 
@@ -80,6 +87,9 @@ body {
   padding: 0;
   width: 100%;
   min-height: 100%;
+
+  /* Reserva el espacio de la barra lateral fija */
+  padding-left: var(--rail-width);
 
   background: var(--color-background);
   color: var(--color-text);
@@ -292,6 +302,11 @@ p {
 ========================================= */
 
 @media (max-width: 1024px) {
+  :root {
+    --rail-width: 64px;
+    --nav-height: 72px;
+  }
+
   .container {
     width: min(
       calc(100% - 40px),
@@ -305,6 +320,11 @@ p {
 }
 
 @media (max-width: 768px) {
+  :root {
+    --rail-width: 0px;
+    --nav-height: 64px;
+  }
+
   .container {
     width: calc(100% - 32px);
   }

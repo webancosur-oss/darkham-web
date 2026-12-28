@@ -3,7 +3,7 @@
 
   inset: 0 auto 0 0;
 
-  width: 74px;
+  width: var(--rail-width);
 
   height: 100vh;
 
@@ -343,10 +343,6 @@
 ========================================= */
 
 @media (max-width: 1024px) {
-  .rail {
-    width: 64px;
-  }
-
   .railTop {
     height: 72px;
   }
@@ -407,7 +403,8 @@
     align-items: center;
     justify-content: center;
 
-    width: 26px;
+    /* Cabe en el margen lateral más estrecho (12px) para no tapar texto */
+    width: 12px;
     padding: 16px 0;
 
     background: #000000;
