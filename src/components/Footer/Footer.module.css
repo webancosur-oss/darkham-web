@@ -304,7 +304,7 @@
    LAPTOP
 ========================= */
 
-@media (max-width: 1200px) {
+@media (max-width: 1300px) {
   .container {
     padding: 82px 55px 30px;
   }
@@ -328,7 +328,7 @@
    TABLET
 ========================= */
 
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
   .container {
     padding: 75px 40px 30px;
   }

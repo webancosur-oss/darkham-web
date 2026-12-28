@@ -590,7 +590,7 @@
 
   font-size: clamp(52px, 5.5vw, 86px);
   font-weight: 500;
-  line-height: 0.88;
+  line-height: 1.04;
   letter-spacing: -0.065em;
 }
 

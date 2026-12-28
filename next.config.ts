@@ -9,6 +9,9 @@ const nextConfig: NextConfig = {
   ],
 
   images: {
+    // El portafolio tiene originales de hasta 101 MB; con el límite por defecto (50 MB) la petición se cuelga
+    maximumResponseBody: 110_000_000,
+
     formats: [
       "image/avif",
       "image/webp",

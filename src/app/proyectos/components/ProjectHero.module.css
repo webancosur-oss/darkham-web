@@ -94,7 +94,7 @@
 .back {
   position: absolute;
 
-  top: 30px;
+  top: calc(var(--nav-height) + 22px);
   left: 38px;
 
   display: inline-flex;
@@ -245,7 +245,6 @@
 
 @media (min-width: 1600px) {
   .back {
-    top: 36px;
     left: 50px;
   }
 
@@ -270,7 +269,6 @@
   }
 
   .back {
-    top: 26px;
     left: 30px;
   }
 
@@ -296,7 +294,6 @@
   }
 
   .back {
-    top: 22px;
     left: 22px;
   }
 
@@ -326,7 +323,6 @@
   }
 
   .back {
-    top: 17px;
     left: 16px;
 
     gap: 8px;
@@ -373,7 +369,6 @@
   }
 
   .back {
-    top: 14px;
     left: 13px;
   }
 

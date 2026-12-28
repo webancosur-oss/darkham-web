@@ -2,7 +2,7 @@
   position: fixed;
 
   top: 0;
-  left: 74px;
+  left: var(--rail-width);
 
   width: 66vw;
 
@@ -292,8 +292,6 @@
 
 @media (max-width: 1280px) {
   .navbar {
-    left: 64px;
-
     width: 68vw;
 
     min-width: 700px;
@@ -335,9 +333,7 @@
 
 @media (max-width: 1024px) {
   .navbar {
-    left: 64px;
-
-    width: calc(100vw - 64px);
+    width: calc(100% - var(--rail-width));
 
     min-width: 0;
     max-width: none;
